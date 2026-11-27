@@ -32,7 +32,7 @@
   <main class="max-w-5xl w-full mx-auto px-4 py-7 flex-grow">
 
     <!-- FEATURED CARD: KODE & LINK AFFILIATE UTAMA -->
-    <section class="mb-8">
+    <section class="mb-7">
       <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-5 md:p-6 text-white shadow-xl border-2 border-amber-400/70">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
           
@@ -55,7 +55,7 @@
               <code class="font-mono-code text-base font-bold text-amber-300 tracking-wide select-all">NG-IYU8KtrS</code>
               <button 
                 data-code="NG-IYU8KtrS"
-                onclick="copyCode(this, 'Kode utama')"
+                onclick="copyCode(this, 'Kode utama', false)"
                 class="shrink-0 bg-amber-400 hover:bg-amber-300 active:scale-95 text-emerald-950 text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
                 Salin Kode
               </button>
@@ -74,7 +74,7 @@
               </a>
               <button 
                 data-code="https://services.nusuk.sa/app?p=27&id=NG-IYU8KtrS"
-                onclick="copyCode(this, 'Link Nusuk')"
+                onclick="copyCode(this, 'Link Nusuk', false)"
                 title="Salin Link"
                 class="bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition cursor-pointer">
                 Salin Link
@@ -86,14 +86,42 @@
       </div>
     </section>
 
+    <!-- INFO JUMLAH KEY & DIGUNAKAN -->
+    <section id="statsBar" class="hidden mb-6 bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+          <span class="text-slate-500">Total Key:</span>
+          <strong id="totalKeysCount" class="text-slate-800 font-bold">0</strong>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span class="text-slate-500">Tersedia:</span>
+          <strong id="availableKeysCount" class="text-emerald-700 font-bold">0</strong>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <span class="text-slate-500">Sudah Digunakan:</span>
+          <strong id="usedKeysCount" class="text-amber-600 font-bold">0</strong>
+        </div>
+      </div>
+
+      <button 
+        id="resetBtn"
+        onclick="resetUsedKeys()" 
+        class="hidden text-xs font-semibold text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+        ↺ Reset Riwayat
+      </button>
+    </section>
+
     <!-- Filter Kategori -->
     <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-6 empty:hidden"></div>
 
     <!-- Loading Skeleton -->
     <div id="loadingState" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-28"></div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-28"></div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-28"></div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-24"></div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-24"></div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-24"></div>
     </div>
 
     <!-- Error State -->
@@ -109,8 +137,11 @@
     <div id="codeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 hidden"></div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-10">
-      <p class="text-slate-500 text-base">Belum ada kode yang tersedia.</p>
+    <div id="emptyState" class="hidden text-center py-10 bg-white border border-slate-200 rounded-2xl p-6">
+      <p class="text-slate-600 font-medium mb-2">Semua key pada kategori ini sudah digunakan.</p>
+      <button onclick="resetUsedKeys()" class="text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-4 py-2 rounded-lg transition cursor-pointer">
+        Tampilkan Kembali Semua Key
+      </button>
     </div>
 
   </main>
@@ -162,12 +193,15 @@
     // ========================================================
     // TEMPEL URL WEB APP DI BAWAH INI
     // ========================================================
-
+    
 const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
+
+    const STORAGE_KEY = "nusuk_used_keys_v1";
 
     let daftarKode = [];
     let activeCategory = "";
     let copyCount = 0;
+    let usedKeys = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 
     const grid = document.getElementById("codeGrid");
     const loadingState = document.getElementById("loadingState");
@@ -176,6 +210,11 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
     const emptyState = document.getElementById("emptyState");
     const filterContainer = document.getElementById("categoryFilters");
     const adPopup = document.getElementById("adPopup");
+    const statsBar = document.getElementById("statsBar");
+    const totalKeysCount = document.getElementById("totalKeysCount");
+    const availableKeysCount = document.getElementById("availableKeysCount");
+    const usedKeysCount = document.getElementById("usedKeysCount");
+    const resetBtn = document.getElementById("resetBtn");
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -183,6 +222,31 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
       return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function saveUsedKeys() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...usedKeys]));
+    }
+
+    function updateStats() {
+      const total = daftarKode.length;
+      const used = daftarKode.filter(item => usedKeys.has(item.kode)).length;
+      const available = total - used;
+
+      totalKeysCount.textContent = total;
+      availableKeysCount.textContent = available;
+      usedKeysCount.textContent = used;
+
+      statsBar.classList.toggle("hidden", total === 0);
+      resetBtn.classList.toggle("hidden", used === 0);
+    }
+
+    function resetUsedKeys() {
+      usedKeys.clear();
+      saveUsedKeys();
+      updateStats();
+      renderCodes();
+      showToast("Riwayat key berhasil direset!");
     }
 
     function getValidCategories() {
@@ -195,6 +259,7 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
       grid.classList.add("hidden");
       errorState.classList.add("hidden");
       emptyState.classList.add("hidden");
+      statsBar.classList.add("hidden");
 
       if (!GAS_URL || GAS_URL === "TEMPEL_URL_WEB_APP_GAS_DI_SINI") {
         loadingState.classList.add("hidden");
@@ -215,6 +280,7 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
         loadingState.classList.add("hidden");
         grid.classList.remove("hidden");
 
+        updateStats();
         renderCategories();
         renderCodes();
       } catch (err) {
@@ -252,9 +318,11 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
     }
 
     function renderCodes() {
-      const filtered = activeCategory
-        ? daftarKode.filter(item => item.kategori === activeCategory)
-        : daftarKode;
+      const filtered = daftarKode.filter(item => {
+        const matchCategory = activeCategory ? item.kategori === activeCategory : true;
+        const notUsed = !usedKeys.has(item.kode);
+        return matchCategory && notUsed;
+      });
 
       if (filtered.length === 0) {
         grid.innerHTML = "";
@@ -275,13 +343,13 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
           : "";
 
         return `
-          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition flex flex-col justify-between">
+          <div class="key-card bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between">
             ${infoWrapper}
             <div class="bg-slate-100 border border-dashed border-slate-300 rounded-lg p-2.5 flex items-center justify-between gap-2">
               <code class="font-mono-code text-sm font-semibold text-emerald-900 truncate select-all">${escapeHTML(item.kode)}</code>
               <button 
                 data-code="${escapeHTML(item.kode)}"
-                onclick="copyCode(this)"
+                onclick="copyCode(this, 'Kode', true)"
                 class="shrink-0 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
@@ -294,7 +362,7 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
       }).join("");
     }
 
-    function copyCode(btn, label = "Kode") {
+    function copyCode(btn, label = "Kode", hideAfterCopy = false) {
       const text = btn.dataset.code;
       navigator.clipboard.writeText(text).then(() => {
         const originalHTML = btn.innerHTML;
@@ -306,9 +374,24 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
           adPopup.classList.remove("hidden");
         }
 
-        setTimeout(() => {
-          btn.innerHTML = originalHTML;
-        }, 1500);
+        if (hideAfterCopy) {
+          usedKeys.add(text);
+          saveUsedKeys();
+          updateStats();
+
+          const card = btn.closest(".key-card");
+          if (card) {
+            card.classList.add("opacity-0", "scale-95");
+          }
+
+          setTimeout(() => {
+            renderCodes();
+          }, 300);
+        } else {
+          setTimeout(() => {
+            btn.innerHTML = originalHTML;
+          }, 1500);
+        }
       });
     }
 
