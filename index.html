@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -25,14 +24,74 @@
         Direktori Kode Nusuk
       </h1>
       <p class="text-emerald-100 max-w-xl mx-auto text-sm md:text-base">
-        Klik tombol salin pada kode yang dibutuhkan. Semua kode tersusun rapi dan siap langsung ditempel.
+        Gunakan kode utama di bawah ini atau salin kode lainnya untuk membuka soal kuis Nusuk.
       </p>
     </div>
   </header>
 
   <!-- Main Content -->
   <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-grow">
-    
+
+    <!-- FEATURED CARD: KODE & LINK AFFILIATE UTAMA -->
+    <section class="mb-10">
+      <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-6 md:p-7 text-white shadow-xl border-2 border-amber-400/70 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          
+          <!-- Info -->
+          <div class="max-w-xl">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                ★ Kode Utama
+              </span>
+              <span class="bg-white/15 text-emerald-100 text-xs font-medium px-2.5 py-1 rounded-full">
+                ● Aktif &amp; Direkomendasikan
+              </span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-bold mb-2">
+              Dukung &amp; Buka Kunci Kuis Baru Bersama
+            </h2>
+            <p class="text-emerald-100/90 text-sm leading-relaxed">
+              Silakan gunakan kode atau klik link Nusuk di samping terlebih dahulu. Setiap kali Anda menggunakan kode ini, saya mendapatkan <strong>1 kunci tambahan</strong> untuk membuka soal kuis baru dan terus membagikan kode aktif lainnya di halaman ini.
+            </p>
+          </div>
+
+          <!-- Box Kode & Tombol Aksi -->
+          <div class="w-full md:w-80 shrink-0 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 flex flex-col gap-3">
+            <div class="bg-emerald-950/60 border border-dashed border-amber-400/50 rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <code class="font-mono-code text-base font-bold text-amber-300 tracking-wide select-all">NG-IYU8KtrS</code>
+              <button 
+                data-code="NG-IYU8KtrS"
+                onclick="copyCode(this, 'Kode utama')"
+                class="shrink-0 bg-amber-400 hover:bg-amber-300 active:scale-95 text-emerald-950 text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                Salin Kode
+              </button>
+            </div>
+
+            <div class="flex gap-2">
+              <a 
+                href="https://services.nusuk.sa/app?p=27&id=NG-IYU8KtrS" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="flex-1 bg-white hover:bg-emerald-50 active:scale-95 text-emerald-900 text-xs font-bold py-2.5 px-3 rounded-lg transition text-center flex items-center justify-center gap-1.5 shadow">
+                <span>Buka Link Nusuk</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+              <button 
+                data-code="https://services.nusuk.sa/app?p=27&id=NG-IYU8KtrS"
+                onclick="copyCode(this, 'Link Nusuk')"
+                title="Salin Link"
+                class="bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition cursor-pointer">
+                Salin Link
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- Filter Kategori -->
     <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-8"></div>
 
@@ -45,14 +104,14 @@
 
     <!-- Error State -->
     <div id="errorState" class="hidden text-center py-12 bg-red-50 border border-red-200 rounded-2xl p-6 max-w-lg mx-auto">
-      <p class="text-red-700 font-semibold mb-1">Gagal memuat data kode</p>
+      <p class="text-red-700 font-semibold mb-1">Gagal memuat daftar kode tambahan</p>
       <p id="errorMessage" class="text-red-600 text-sm mb-4">Periksa kembali URL Web App Google Apps Script.</p>
       <button onclick="loadData()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
         Coba Lagi
       </button>
     </div>
 
-    <!-- Grid Kode -->
+    <!-- Grid Kode dari Google Sheets -->
     <div id="codeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
 
     <!-- Empty State -->
@@ -64,7 +123,7 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-    <p>&copy; <span id="year"></span> Direktori Kode Nusuk. Ditambah setiap hari.</p>
+    <p>&copy; <span id="year"></span> Direktori Kode Nusuk. Terima kasih telah menggunakan kode utama kami.</p>
   </footer>
 
   <!-- Toast Notification -->
@@ -72,14 +131,14 @@
     <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
     </svg>
-    <span id="toastText" class="text-sm font-medium">Kode berhasil disalin!</span>
+    <span id="toastText" class="text-sm font-medium">Berhasil disalin!</span>
   </div>
 
   <script>
     // ========================================================
     // TEMPEL URL WEB APP GOOGLE APPS SCRIPT DI BAWAH INI
     // ========================================================
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
 
     let daftarKode = [];
     let activeCategory = "";
@@ -217,17 +276,15 @@
       }).join("");
     }
 
-    function copyCode(btn) {
+    function copyCode(btn, label = "Kode") {
       const text = btn.dataset.code;
       navigator.clipboard.writeText(text).then(() => {
         const originalHTML = btn.innerHTML;
         btn.innerHTML = `<span>Tersalin ✓</span>`;
-        btn.classList.replace("bg-emerald-700", "bg-amber-600");
-        showToast(`Kode "${text}" berhasil disalin!`);
+        showToast(`${label} berhasil disalin!`);
 
         setTimeout(() => {
           btn.innerHTML = originalHTML;
-          btn.classList.replace("bg-amber-600", "bg-emerald-700");
         }, 1500);
       });
     }
