@@ -86,32 +86,45 @@
       </div>
     </section>
 
-    <!-- INFO JUMLAH KEY & DIGUNAKAN -->
-    <section id="statsBar" class="hidden mb-6 bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm">
-        <div class="flex items-center gap-2">
+    <!-- INFO JUMLAH KEY & TOMBOL SALIN BERIKUTNYA -->
+    <section id="statsBar" class="hidden sticky top-3 z-30 mb-6 bg-white/95 backdrop-blur border border-slate-200 rounded-xl px-4 py-3 shadow-md flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm">
+        <div class="flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-          <span class="text-slate-500">Total Key:</span>
+          <span class="text-slate-500">Total:</span>
           <strong id="totalKeysCount" class="text-slate-800 font-bold">0</strong>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
           <span class="text-slate-500">Tersedia:</span>
           <strong id="availableKeysCount" class="text-emerald-700 font-bold">0</strong>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <span class="text-slate-500">Sudah Digunakan:</span>
+          <span class="text-slate-500">Digunakan:</span>
           <strong id="usedKeysCount" class="text-amber-600 font-bold">0</strong>
         </div>
       </div>
 
-      <button 
-        id="resetBtn"
-        onclick="resetUsedKeys()" 
-        class="hidden text-xs font-semibold text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
-        ↺ Reset Riwayat
-      </button>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <button 
+          id="copyNextBtn"
+          onclick="copyNextKey()"
+          class="flex-1 sm:flex-initial bg-emerald-700 hover:bg-emerald-800 active:scale-95 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold px-4 py-2.5 rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span id="copyNextText">Salin Key Berikutnya</span>
+        </button>
+
+        <button 
+          id="resetBtn"
+          onclick="resetUsedKeys()" 
+          title="Reset Riwayat"
+          class="hidden text-xs font-semibold text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 px-3 py-2.5 rounded-lg transition cursor-pointer">
+          ↺ Reset
+        </button>
+      </div>
     </section>
 
     <!-- Filter Kategori -->
@@ -215,6 +228,8 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
     const availableKeysCount = document.getElementById("availableKeysCount");
     const usedKeysCount = document.getElementById("usedKeysCount");
     const resetBtn = document.getElementById("resetBtn");
+    const copyNextBtn = document.getElementById("copyNextBtn");
+    const copyNextText = document.getElementById("copyNextText");
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -228,10 +243,19 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...usedKeys]));
     }
 
+    function getAvailableCodes() {
+      return daftarKode.filter(item => {
+        const matchCategory = activeCategory ? item.kategori === activeCategory : true;
+        const notUsed = !usedKeys.has(item.kode);
+        return matchCategory && notUsed;
+      });
+    }
+
     function updateStats() {
       const total = daftarKode.length;
       const used = daftarKode.filter(item => usedKeys.has(item.kode)).length;
       const available = total - used;
+      const availableInView = getAvailableCodes().length;
 
       totalKeysCount.textContent = total;
       availableKeysCount.textContent = available;
@@ -239,6 +263,9 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
 
       statsBar.classList.toggle("hidden", total === 0);
       resetBtn.classList.toggle("hidden", used === 0);
+
+      copyNextBtn.disabled = availableInView === 0;
+      copyNextText.textContent = availableInView === 0 ? "Semua Key Terpakai" : "Salin Key Berikutnya";
     }
 
     function resetUsedKeys() {
@@ -313,16 +340,13 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
 
     function setCategory(cat) {
       activeCategory = cat;
+      updateStats();
       renderCategories();
       renderCodes();
     }
 
     function renderCodes() {
-      const filtered = daftarKode.filter(item => {
-        const matchCategory = activeCategory ? item.kategori === activeCategory : true;
-        const notUsed = !usedKeys.has(item.kode);
-        return matchCategory && notUsed;
-      });
+      const filtered = getAvailableCodes();
 
       if (filtered.length === 0) {
         grid.innerHTML = "";
@@ -362,17 +386,40 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
       }).join("");
     }
 
+    function trackCopyAndCheckAd() {
+      copyCount++;
+      if (copyCount % 10 === 0) {
+        adPopup.classList.remove("hidden");
+      }
+    }
+
+    function copyNextKey() {
+      const available = getAvailableCodes();
+      if (available.length === 0) return;
+
+      const nextKey = available[0].kode;
+      navigator.clipboard.writeText(nextKey).then(() => {
+        usedKeys.add(nextKey);
+        saveUsedKeys();
+        trackCopyAndCheckAd();
+        updateStats();
+        renderCodes();
+
+        showToast(`Key "${nextKey}" berhasil disalin!`);
+        copyNextText.textContent = "Tersalin ✓";
+        setTimeout(() => {
+          updateStats();
+        }, 900);
+      });
+    }
+
     function copyCode(btn, label = "Kode", hideAfterCopy = false) {
       const text = btn.dataset.code;
       navigator.clipboard.writeText(text).then(() => {
         const originalHTML = btn.innerHTML;
         btn.innerHTML = `<span>Tersalin ✓</span>`;
         showToast(`${label} berhasil disalin!`);
-
-        copyCount++;
-        if (copyCount % 10 === 0) {
-          adPopup.classList.remove("hidden");
-        }
+        trackCopyAndCheckAd();
 
         if (hideAfterCopy) {
           usedKeys.add(text);
