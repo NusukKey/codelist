@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,7 +14,7 @@
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white py-10 px-4 shadow-lg">
+  <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white py-9 px-4 shadow-lg">
     <div class="max-w-5xl mx-auto text-center">
       <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">
         Live Update
@@ -30,28 +29,23 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-grow">
+  <main class="max-w-5xl w-full mx-auto px-4 py-7 flex-grow">
 
     <!-- FEATURED CARD: KODE & LINK AFFILIATE UTAMA -->
-    <section class="mb-10">
-      <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-6 md:p-7 text-white shadow-xl border-2 border-amber-400/70 relative overflow-hidden">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <section class="mb-8">
+      <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-5 md:p-6 text-white shadow-xl border-2 border-amber-400/70">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
           
           <!-- Info -->
           <div class="max-w-xl">
-            <div class="flex flex-wrap items-center gap-2 mb-3">
-              <span class="bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                ★ Kode Utama
-              </span>
-              <span class="bg-white/15 text-emerald-100 text-xs font-medium px-2.5 py-1 rounded-full">
-                ● Aktif &amp; Direkomendasikan
-              </span>
-            </div>
-            <h2 class="text-xl md:text-2xl font-bold mb-2">
+            <span class="inline-block bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-2.5">
+              ★ Kode Utama
+            </span>
+            <h2 class="text-xl md:text-2xl font-bold mb-1.5">
               Dukung &amp; Buka Kunci Kuis Baru Bersama
             </h2>
             <p class="text-emerald-100/90 text-sm leading-relaxed">
-              Silakan gunakan kode atau klik link Nusuk di samping terlebih dahulu. Setiap kali Anda menggunakan kode ini, saya mendapatkan <strong>1 kunci tambahan</strong> untuk membuka soal kuis baru dan terus membagikan kode aktif lainnya di halaman ini.
+              Silakan gunakan kode atau klik link Nusuk di samping terlebih dahulu. Setiap kali Anda menggunakan kode ini, saya mendapatkan <strong>1 kunci tambahan</strong> untuk membuka soal kuis baru dan terus membagikan kode lainnya di halaman ini.
             </p>
           </div>
 
@@ -93,41 +87,71 @@
     </section>
 
     <!-- Filter Kategori -->
-    <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+    <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-6 empty:hidden"></div>
 
     <!-- Loading Skeleton -->
-    <div id="loadingState" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 animate-pulse h-44"></div>
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 animate-pulse h-44"></div>
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 animate-pulse h-44"></div>
+    <div id="loadingState" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-28"></div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-28"></div>
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-28"></div>
     </div>
 
     <!-- Error State -->
-    <div id="errorState" class="hidden text-center py-12 bg-red-50 border border-red-200 rounded-2xl p-6 max-w-lg mx-auto">
-      <p class="text-red-700 font-semibold mb-1">Gagal memuat daftar kode tambahan</p>
-      <p id="errorMessage" class="text-red-600 text-sm mb-4">Periksa kembali URL Web App Google Apps Script.</p>
+    <div id="errorState" class="hidden text-center py-10 bg-red-50 border border-red-200 rounded-2xl p-6 max-w-lg mx-auto">
+      <p class="text-red-700 font-semibold mb-1">Gagal memuat daftar kode</p>
+      <p id="errorMessage" class="text-red-600 text-sm mb-4">Terjadi gangguan koneksi. Silakan coba lagi beberapa saat.</p>
       <button onclick="loadData()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
         Coba Lagi
       </button>
     </div>
 
-    <!-- Grid Kode dari Google Sheets -->
-    <div id="codeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
+    <!-- Grid Kode -->
+    <div id="codeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 hidden"></div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-12">
-      <p class="text-slate-500 text-lg">Belum ada kode untuk kategori ini.</p>
+    <div id="emptyState" class="hidden text-center py-10">
+      <p class="text-slate-500 text-base">Belum ada kode yang tersedia.</p>
     </div>
 
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-sm text-slate-500">
     <p>&copy; <span id="year"></span> Direktori Kode Nusuk. Terima kasih telah menggunakan kode utama kami.</p>
   </footer>
 
+  <!-- Popup Iklan Kecil (Muncul setelah 10x klik salin) -->
+  <div id="adPopup" class="hidden fixed bottom-5 left-4 right-4 sm:left-5 sm:right-auto sm:max-w-xs bg-white border-2 border-amber-400 rounded-2xl shadow-2xl p-4 z-50 transition-all duration-300">
+    <button 
+      onclick="closeAdPopup()" 
+      aria-label="Tutup iklan"
+      class="absolute top-2.5 right-2.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full p-1 transition cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="pr-6">
+      <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full mb-1.5">
+        Rekomendasi
+      </span>
+      <p class="text-sm font-semibold text-slate-800 leading-snug mb-3">
+        Butuh tool salin cepat dan otomatis?
+      </p>
+      <a 
+        href="https://lynk.id/a_zawawi79/8dez029y6e94" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-1.5 w-full bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-bold py-2 px-3.5 rounded-lg transition shadow-sm">
+        <span>Ambil disini</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-emerald-800 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+  <div id="toast" class="fixed bottom-5 right-5 bg-emerald-800 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 z-40">
     <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
     </svg>
@@ -136,12 +160,14 @@
 
   <script>
     // ========================================================
-    // TEMPEL URL WEB APP GOOGLE APPS SCRIPT DI BAWAH INI
+    // TEMPEL URL WEB APP DI BAWAH INI
     // ========================================================
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
+
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
 
     let daftarKode = [];
     let activeCategory = "";
+    let copyCount = 0;
 
     const grid = document.getElementById("codeGrid");
     const loadingState = document.getElementById("loadingState");
@@ -149,6 +175,7 @@
     const errorMessage = document.getElementById("errorMessage");
     const emptyState = document.getElementById("emptyState");
     const filterContainer = document.getElementById("categoryFilters");
+    const adPopup = document.getElementById("adPopup");
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -172,7 +199,7 @@
       if (!GAS_URL || GAS_URL === "TEMPEL_URL_WEB_APP_GAS_DI_SINI") {
         loadingState.classList.add("hidden");
         errorState.classList.remove("hidden");
-        errorMessage.textContent = "URL Google Apps Script belum diisi pada variabel GAS_URL.";
+        errorMessage.textContent = "Sumber data belum dikonfigurasi.";
         return;
       }
 
@@ -193,7 +220,7 @@
       } catch (err) {
         loadingState.classList.add("hidden");
         errorState.classList.remove("hidden");
-        errorMessage.textContent = "Tidak dapat terhubung ke Google Sheets. Pastikan akses Web App disetel ke 'Anyone'.";
+        errorMessage.textContent = "Tidak dapat terhubung ke server data. Silakan coba lagi nanti.";
         console.error(err);
       }
     }
@@ -237,39 +264,30 @@
 
       emptyState.classList.add("hidden");
       grid.innerHTML = filtered.map(item => {
-        const isAktif = item.status.toLowerCase() === "aktif";
-        const badgeClass = isAktif
-          ? "text-emerald-700 bg-emerald-50"
-          : "text-rose-600 bg-rose-50";
+        const judulHTML = item.judul
+          ? `<h3 class="font-bold text-slate-800 text-sm mb-1">${escapeHTML(item.judul)}</h3>`
+          : "";
+        const deskripsiHTML = item.deskripsi
+          ? `<p class="text-slate-500 text-xs mb-3 leading-relaxed">${escapeHTML(item.deskripsi)}</p>`
+          : "";
+        const infoWrapper = (judulHTML || deskripsiHTML)
+          ? `<div class="${!item.deskripsi ? 'mb-2.5' : ''}">${judulHTML}${deskripsiHTML}</div>`
+          : "";
 
         return `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">
-                  ${escapeHTML(item.kategori)}
-                </span>
-                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${badgeClass}">
-                  ● ${escapeHTML(item.status)}
-                </span>
-              </div>
-              <h3 class="font-bold text-slate-800 text-base mb-1">${escapeHTML(item.judul)}</h3>
-              <p class="text-slate-500 text-xs mb-4 leading-relaxed">${escapeHTML(item.deskripsi)}</p>
-            </div>
-
-            <div>
-              <div class="bg-slate-100 border border-dashed border-slate-300 rounded-xl p-3 flex items-center justify-between gap-2">
-                <code class="font-mono-code text-sm font-semibold text-emerald-900 truncate select-all">${escapeHTML(item.kode)}</code>
-                <button 
-                  data-code="${escapeHTML(item.kode)}"
-                  onclick="copyCode(this)"
-                  class="shrink-0 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                  </svg>
-                  <span>Salin</span>
-                </button>
-              </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition flex flex-col justify-between">
+            ${infoWrapper}
+            <div class="bg-slate-100 border border-dashed border-slate-300 rounded-lg p-2.5 flex items-center justify-between gap-2">
+              <code class="font-mono-code text-sm font-semibold text-emerald-900 truncate select-all">${escapeHTML(item.kode)}</code>
+              <button 
+                data-code="${escapeHTML(item.kode)}"
+                onclick="copyCode(this)"
+                class="shrink-0 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>Salin</span>
+              </button>
             </div>
           </div>
         `;
@@ -283,10 +301,19 @@
         btn.innerHTML = `<span>Tersalin ✓</span>`;
         showToast(`${label} berhasil disalin!`);
 
+        copyCount++;
+        if (copyCount % 10 === 0) {
+          adPopup.classList.remove("hidden");
+        }
+
         setTimeout(() => {
           btn.innerHTML = originalHTML;
         }, 1500);
       });
+    }
+
+    function closeAdPopup() {
+      adPopup.classList.add("hidden");
     }
 
     let toastTimer;
