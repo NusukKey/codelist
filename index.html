@@ -435,20 +435,24 @@
     async function trackVisit() {
       try {
         let visitorId = localStorage.getItem("nusuk_visitor_uuid");
-        const isNewVisitor = !visitorId;
-
-        if (isNewVisitor) {
+        if (!visitorId) {
           visitorId = "vis_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10);
           localStorage.setItem("nusuk_visitor_uuid", visitorId);
         }
 
-        // 1. Kirim ke Google Sheets (Sheet "Counter") di latar belakang
+        // Penanda khusus agar pengunjung lama tetap terhitung 1x di Sheet Counter
+        const isNewForSheet = !localStorage.getItem("nusuk_sheet_counted_v1");
+        if (isNewForSheet) {
+          localStorage.setItem("nusuk_sheet_counted_v1", "1");
+        }
+
+        // 1. Kirim ke Google Sheets (Sheet "Counter")
         fetch(GAS_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "track_visit",
-            is_new: isNewVisitor
+            is_new: isNewForSheet
           })
         }).catch(err => console.error("Sheet counter error:", err));
 
