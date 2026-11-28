@@ -1,6 +1,4 @@
-
 <!DOCTYPE html>
-
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -87,9 +85,6 @@
       </div>
     </section>
 
-    <!-- Filter Kategori (otomatis sembunyi jika hanya Umum) -->
-    <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-5 empty:hidden"></div>
-
     <!-- Loading State -->
     <div id="loadingState" class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm text-center animate-pulse">
       <div class="h-4 w-40 bg-slate-200 rounded mx-auto mb-5"></div>
@@ -128,8 +123,6 @@
 
       <!-- Area Kode Aktif -->
       <div id="activeCodeContainer">
-        <p id="currentCodeTitle" class="hidden text-sm font-semibold text-slate-600 mb-2"></p>
-        
         <div class="bg-slate-50 border-2 border-dashed border-emerald-300 rounded-2xl py-6 px-4 mb-6">
           <code id="currentCodeDisplay" class="font-mono-code text-3xl sm:text-5xl font-bold text-emerald-900 tracking-wider select-all break-all">
             ---
@@ -147,7 +140,7 @@
         </button>
       </div>
 
-      <!-- Empty State (Jika semua kode sudah terpakai) -->
+      <!-- Empty State -->
       <div id="emptyState" class="hidden py-6">
         <p class="text-slate-600 font-semibold text-base mb-4">Semua kode sudah selesai digunakan.</p>
         <button 
@@ -157,7 +150,7 @@
         </button>
       </div>
 
-      <!-- Tombol Tambahan (Berbagi Kode & Reset) -->
+      <!-- Tombol Tambahan -->
       <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
         <button 
           onclick="openShareModal()"
@@ -265,16 +258,12 @@
   </div>
 
   <script>
-    // ========================================================
-    // TEMPEL URL WEB APP DI BAWAH INI
-    // ========================================================
-    //    const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
     const STORAGE_KEY = "nusuk_used_keys_v1";
     const MAIN_CODE = "NG-IYU8KtrS";
 
     let daftarKode = [];
-    let activeCategory = "";
-    let currentItem = null;
+    let currentCode = null;
     let pointerIndex = 0;
     let copyCount = 0;
     let usedKeys = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
@@ -285,9 +274,7 @@
     const mainKeyCard = document.getElementById("mainKeyCard");
     const activeCodeContainer = document.getElementById("activeCodeContainer");
     const currentCodeDisplay = document.getElementById("currentCodeDisplay");
-    const currentCodeTitle = document.getElementById("currentCodeTitle");
     const emptyState = document.getElementById("emptyState");
-    const filterContainer = document.getElementById("categoryFilters");
     const adPopup = document.getElementById("adPopup");
 
     const totalKeysCount = document.getElementById("totalKeysCount");
@@ -307,33 +294,16 @@
       return Number(num).toLocaleString("id-ID");
     }
 
-    function escapeHTML(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
     function saveUsedKeys() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...usedKeys]));
     }
 
-    function getValidCategories() {
-      const catSet = new Set();
-      for (let i = 0; i < daftarKode.length; i++) {
-        const cat = daftarKode[i].kategori;
-        if (cat && cat.toLowerCase() !== "umum") catSet.add(cat);
-      }
-      return [...catSet];
-    }
-
-    // Cari 1 kode berikutnya secara cepat (efisien untuk puluhan ribu data)
-    function findNextAvailableItem() {
+    function findNextAvailableCode() {
       for (let i = pointerIndex; i < daftarKode.length; i++) {
-        const item = daftarKode[i];
-        const matchCategory = activeCategory ? item.kategori === activeCategory : true;
-        if (matchCategory && !usedKeys.has(item.kode)) {
+        const code = daftarKode[i];
+        if (!usedKeys.has(code)) {
           pointerIndex = i;
-          return item;
+          return code;
         }
       }
       return null;
@@ -343,7 +313,7 @@
       const total = daftarKode.length;
       let used = 0;
       for (let i = 0; i < total; i++) {
-        if (usedKeys.has(daftarKode[i].kode)) used++;
+        if (usedKeys.has(daftarKode[i])) used++;
       }
       const available = total - used;
 
@@ -355,9 +325,9 @@
     }
 
     function renderCurrentCode() {
-      currentItem = findNextAvailableItem();
+      currentCode = findNextAvailableCode();
 
-      if (!currentItem) {
+      if (!currentCode) {
         activeCodeContainer.classList.add("hidden");
         emptyState.classList.remove("hidden");
         return;
@@ -366,45 +336,10 @@
       emptyState.classList.add("hidden");
       activeCodeContainer.classList.remove("hidden");
 
-      if (currentItem.judul) {
-        currentCodeTitle.textContent = currentItem.judul;
-        currentCodeTitle.classList.remove("hidden");
-      } else {
-        currentCodeTitle.classList.add("hidden");
-      }
-
-      // Animasi transisi halus saat kode berganti
       currentCodeDisplay.classList.remove("animate-pop");
       void currentCodeDisplay.offsetWidth;
-      currentCodeDisplay.textContent = currentItem.kode;
+      currentCodeDisplay.textContent = currentCode;
       currentCodeDisplay.classList.add("animate-pop");
-    }
-
-    function renderCategories() {
-      const categories = getValidCategories();
-      if (categories.length === 0) {
-        filterContainer.innerHTML = "";
-        return;
-      }
-
-      filterContainer.innerHTML = categories.map(cat => `
-        <button 
-          onclick="setCategory('${escapeHTML(cat)}')"
-          class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
-            activeCategory === cat 
-              ? 'bg-emerald-700 text-white shadow-md' 
-              : 'bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
-          }">
-          ${escapeHTML(cat)}
-        </button>
-      `).join("");
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat;
-      pointerIndex = 0;
-      renderCategories();
-      renderCurrentCode();
     }
 
     function resetUsedKeys() {
@@ -421,28 +356,21 @@
       mainKeyCard.classList.add("hidden");
       errorState.classList.add("hidden");
 
-      if (!GAS_URL || GAS_URL === "TEMPEL_URL_WEB_APP_GAS_DI_SINI") {
-        loadingState.classList.add("hidden");
-        errorState.classList.remove("hidden");
-        errorMessage.textContent = "Sumber data belum dikonfigurasi.";
-        return;
-      }
-
       try {
         const res = await fetch(GAS_URL);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
-        daftarKode = Array.isArray(data) ? data : [];
-        const categories = getValidCategories();
-        activeCategory = categories.length > 0 ? categories[0] : "";
+        // Mendukung format array string maupun array object
+        daftarKode = Array.isArray(data)
+          ? data.map(item => (typeof item === "string" ? item : item.kode)).filter(Boolean)
+          : [];
         pointerIndex = 0;
 
         loadingState.classList.add("hidden");
         mainKeyCard.classList.remove("hidden");
 
         updateStats();
-        renderCategories();
         renderCurrentCode();
       } catch (err) {
         loadingState.classList.add("hidden");
@@ -452,9 +380,6 @@
       }
     }
 
-    // ========================================================
-    // FUNGSI SALIN & IKLAN
-    // ========================================================
     function trackCopyAndCheckAd() {
       copyCount++;
       if (copyCount % 10 === 0) {
@@ -463,9 +388,9 @@
     }
 
     function copyCurrentAndNext() {
-      if (!currentItem) return;
+      if (!currentCode) return;
 
-      const copiedCode = currentItem.kode;
+      const copiedCode = currentCode;
       navigator.clipboard.writeText(copiedCode).then(() => {
         usedKeys.add(copiedCode);
         pointerIndex++;
@@ -500,9 +425,6 @@
       adPopup.classList.add("hidden");
     }
 
-    // ========================================================
-    // FITUR BERBAGI KODE (VALIDASI CERDAS & CEK DUPLIKAT)
-    // ========================================================
     function openShareModal() {
       shareInput.value = "";
       shareResultBox.classList.add("hidden");
@@ -537,11 +459,7 @@
         return;
       }
 
-      const existingSet = new Set([MAIN_CODE]);
-      for (let i = 0; i < daftarKode.length; i++) {
-        existingSet.add(daftarKode[i].kode);
-      }
-
+      const existingSet = new Set([MAIN_CODE, ...daftarKode]);
       const uniqueNewCodes = [];
       let localDuplicateCount = 0;
 
@@ -584,17 +502,9 @@
         const totalDuplicate = localDuplicateCount + (result.duplicateCount || 0);
 
         if (Array.isArray(result.added) && result.added.length > 0) {
-          result.added.forEach(kode => {
-            daftarKode.push({
-              kode: kode,
-              kategori: "Umum",
-              judul: "",
-              deskripsi: "",
-              status: "Aktif"
-            });
-          });
+          daftarKode.push(...result.added);
           updateStats();
-          if (!currentItem) renderCurrentCode();
+          if (!currentCode) renderCurrentCode();
         }
 
         showShareResult(`
