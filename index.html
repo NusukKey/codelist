@@ -86,7 +86,7 @@
       </div>
     </section>
 
-    <!-- INFO JUMLAH KEY & TOMBOL SALIN BERIKUTNYA -->
+    <!-- INFO JUMLAH KEY & TOMBOL AKSI -->
     <section id="statsBar" class="hidden sticky top-3 z-30 mb-6 bg-white/95 backdrop-blur border border-slate-200 rounded-xl px-4 py-3 shadow-md flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm">
         <div class="flex items-center gap-1.5">
@@ -106,7 +106,16 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+        <button 
+          onclick="openShareModal()"
+          class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold px-3.5 py-2.5 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Berbagi Kode</span>
+        </button>
+
         <button 
           id="copyNextBtn"
           onclick="copyNextKey()"
@@ -164,6 +173,48 @@
     <p>&copy; <span id="year"></span> Direktori Kode Nusuk. Terima kasih telah menggunakan kode utama kami.</p>
   </footer>
 
+  <!-- MODAL POPUP: BERBAGI KODE -->
+  <div id="shareModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button 
+        onclick="closeShareModal()" 
+        aria-label="Tutup popup"
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full p-1.5 transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h3 class="text-lg font-bold text-slate-800 mb-1">Berbagi Kode Nusuk</h3>
+      <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+        Tempel 1 atau banyak kode sekaligus (bisa berupa daftar kode atau link Nusuk). Sistem otomatis menyaring kode valid berawalan <code class="font-mono-code font-semibold text-emerald-700">NG-</code> (11 karakter).
+      </p>
+
+      <textarea 
+        id="shareInput" 
+        rows="5" 
+        placeholder="Contoh:&#10;NG-Ab12Cd34&#10;https://services.nusuk.sa/app?p=27&id=NG-Xy98Zw76"
+        class="w-full rounded-xl border border-slate-300 p-3 text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 resize-y mb-3"></textarea>
+
+      <!-- Ringkasan Hasil Validasi -->
+      <div id="shareResultBox" class="hidden mb-4 rounded-xl p-3.5 text-xs border space-y-1.5"></div>
+
+      <div class="flex items-center justify-end gap-2">
+        <button 
+          onclick="closeShareModal()"
+          class="px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          Tutup
+        </button>
+        <button 
+          id="submitShareBtn"
+          onclick="submitSharedCodes()"
+          class="bg-emerald-700 hover:bg-emerald-800 active:scale-95 disabled:bg-slate-300 text-white text-xs font-bold px-5 py-2.5 rounded-lg transition shadow-sm cursor-pointer">
+          Simpan Kode
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Popup Iklan Kecil (Muncul setelah 10x klik salin) -->
   <div id="adPopup" class="hidden fixed bottom-5 left-4 right-4 sm:left-5 sm:right-auto sm:max-w-xs bg-white border-2 border-amber-400 rounded-2xl shadow-2xl p-4 z-50 transition-all duration-300">
     <button 
@@ -206,10 +257,11 @@
     // ========================================================
     // TEMPEL URL WEB APP DI BAWAH INI
     // ========================================================
-    
-const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
+   
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
 
     const STORAGE_KEY = "nusuk_used_keys_v1";
+    const MAIN_CODE = "NG-IYU8KtrS";
 
     let daftarKode = [];
     let activeCategory = "";
@@ -230,6 +282,11 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
     const resetBtn = document.getElementById("resetBtn");
     const copyNextBtn = document.getElementById("copyNextBtn");
     const copyNextText = document.getElementById("copyNextText");
+
+    const shareModal = document.getElementById("shareModal");
+    const shareInput = document.getElementById("shareInput");
+    const shareResultBox = document.getElementById("shareResultBox");
+    const submitShareBtn = document.getElementById("submitShareBtn");
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -261,7 +318,7 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
       availableKeysCount.textContent = available;
       usedKeysCount.textContent = used;
 
-      statsBar.classList.toggle("hidden", total === 0);
+      statsBar.classList.remove("hidden");
       resetBtn.classList.toggle("hidden", used === 0);
 
       copyNextBtn.disabled = availableInView === 0;
@@ -386,6 +443,140 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
       }).join("");
     }
 
+    // ========================================================
+    // FITUR BERBAGI KODE (VALIDASI CERDAS & CEK DUPLIKAT)
+    // ========================================================
+    function openShareModal() {
+      shareInput.value = "";
+      shareResultBox.classList.add("hidden");
+      shareModal.classList.remove("hidden");
+      shareInput.focus();
+    }
+
+    function closeShareModal() {
+      shareModal.classList.add("hidden");
+    }
+
+    function extractValidCodes(rawText) {
+      // Menangkap kode tepat 11 karakter: NG- diikuti 8 huruf/angka
+      const regex = /(?:^|[^A-Za-z0-9])(NG-[A-Za-z0-9]{8})(?=$|[^A-Za-z0-9])/g;
+      const matches = [];
+      let match;
+      while ((match = regex.exec(rawText)) !== null) {
+        matches.push(match[1]);
+      }
+      return matches;
+    }
+
+    async function submitSharedCodes() {
+      const rawText = shareInput.value.trim();
+      if (!rawText) {
+        showShareResult("Masukkan minimal 1 kode terlebih dahulu.", "error");
+        return;
+      }
+
+      // 1. Saring hanya kode valid (NG-xxxxxxxx, 11 karakter)
+      const extracted = extractValidCodes(rawText);
+      if (extracted.length === 0) {
+        showShareResult("Tidak ditemukan kode valid. Pastikan kode diawali <strong>NG-</strong> dengan total <strong>11 karakter</strong>.", "error");
+        return;
+      }
+
+      // 2. Cek duplikat lokal (terhadap daftar saat ini & duplikat dalam input yang sama)
+      const existingSet = new Set([MAIN_CODE, ...daftarKode.map(item => item.kode)]);
+      const uniqueNewCodes = [];
+      let localDuplicateCount = 0;
+
+      extracted.forEach(code => {
+        if (existingSet.has(code)) {
+          localDuplicateCount++;
+        } else {
+          existingSet.add(code);
+          uniqueNewCodes.push(code);
+        }
+      });
+
+      if (uniqueNewCodes.length === 0) {
+        showShareResult(`
+          <div class="font-semibold text-amber-800">Semua kode ditolak karena sudah ada (duplikat).</div>
+          <div class="text-slate-600">• Kode valid tersimpan: <strong>0</strong></div>
+          <div class="text-amber-700">• Ditolak (duplikat): <strong>${localDuplicateCount}</strong></div>
+        `, "warning");
+        return;
+      }
+
+      // 3. Kirim kode valid ke server untuk disimpan permanen
+      submitShareBtn.disabled = true;
+      submitShareBtn.textContent = "Menyimpan...";
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ codes: uniqueNewCodes })
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const result = await res.json();
+
+        if (result.status !== "success") {
+          throw new Error(result.message || "Gagal menyimpan");
+        }
+
+        const totalAdded = result.addedCount || 0;
+        const totalDuplicate = localDuplicateCount + (result.duplicateCount || 0);
+
+        // Tambahkan langsung ke daftar halaman agar jumlah otomatis bertambah
+        if (Array.isArray(result.added) && result.added.length > 0) {
+          result.added.forEach(kode => {
+            daftarKode.push({
+              kode: kode,
+              kategori: "Umum",
+              judul: "",
+              deskripsi: "",
+              status: "Aktif"
+            });
+          });
+          updateStats();
+          renderCodes();
+        }
+
+        showShareResult(`
+          <div class="font-semibold text-emerald-800">Proses selesai! Terima kasih sudah berbagi.</div>
+          <div class="text-emerald-700">• Kode valid &amp; tersimpan: <strong>${totalAdded}</strong></div>
+          <div class="text-amber-700">• Ditolak (duplikat): <strong>${totalDuplicate}</strong></div>
+        `, "success");
+
+        shareInput.value = "";
+        if (totalAdded > 0) {
+          showToast(`${totalAdded} kode baru berhasil ditambahkan!`);
+        }
+
+      } catch (err) {
+        console.error(err);
+        showShareResult("Gagal menyimpan kode ke server. Silakan coba lagi.", "error");
+      } finally {
+        submitShareBtn.disabled = false;
+        submitShareBtn.textContent = "Simpan Kode";
+      }
+    }
+
+    function showShareResult(html, type) {
+      shareResultBox.className = "mb-4 rounded-xl p-3.5 text-xs border space-y-1";
+      if (type === "success") {
+        shareResultBox.classList.add("bg-emerald-50", "border-emerald-200");
+      } else if (type === "warning") {
+        shareResultBox.classList.add("bg-amber-50", "border-amber-200");
+      } else {
+        shareResultBox.classList.add("bg-red-50", "border-red-200", "text-red-700");
+      }
+      shareResultBox.innerHTML = html;
+      shareResultBox.classList.remove("hidden");
+    }
+
+    // ========================================================
+    // FUNGSI SALIN & IKLAN
+    // ========================================================
     function trackCopyAndCheckAd() {
       copyCount++;
       if (copyCount % 10 === 0) {
@@ -456,6 +647,11 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9x
         toast.classList.add("translate-y-20", "opacity-0");
       }, 2500);
     }
+
+    // Tutup modal jika klik area gelap di luar kotak
+    shareModal.addEventListener("click", (e) => {
+      if (e.target === shareModal) closeShareModal();
+    });
 
     loadData();
   </script>
