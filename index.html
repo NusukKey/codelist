@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kumpulan Kode Nusuk - Siap Salin</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -28,7 +29,7 @@
         Direktori Kode Nusuk
       </h1>
       <p class="text-emerald-100 max-w-lg mx-auto text-xs md:text-sm">
-        Gunakan kode utama di bawah ini, lalu salin kode lainnya satu per satu.
+        Gunakan kode utama di bawah ini, lalu salin atau buka kode lainnya satu per satu.
       </p>
     </div>
   </header>
@@ -48,7 +49,7 @@
               Dukung &amp; Buka Kunci Kuis Baru Bersama
             </h2>
             <p class="text-emerald-100/90 text-xs leading-relaxed">
-              Gunakan kode atau klik link Nusuk di samping terlebih dahulu</strong> untuk terus menambah kode aktif di sini.
+              Gunakan kode atau klik link Nusuk di samping terlebih dahulu untuk terus menambah kode aktif di sini.
             </p>
           </div>
 
@@ -129,15 +130,27 @@
           </code>
         </div>
 
-        <button 
-          id="copyNextBtn"
-          onclick="copyCurrentAndNext()"
-          class="w-full sm:w-auto min-w-[260px] bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-sm sm:text-base font-bold px-8 py-4 rounded-xl transition shadow-md hover:shadow-lg inline-flex items-center justify-center gap-2.5 cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-          </svg>
-          <span id="copyNextText">Salin Key Berikutnya</span>
-        </button>
+        <!-- Baris Tombol Utama: Salin Key Berikutnya + Mode Pro / Buka di Nusuk -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button 
+            id="copyNextBtn"
+            onclick="copyCurrentAndNext()"
+            class="w-full sm:w-auto min-w-[220px] bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-sm sm:text-base font-bold px-6 py-4 rounded-xl transition shadow-md hover:shadow-lg inline-flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span id="copyNextText">Salin Key Berikutnya</span>
+          </button>
+
+          <!-- Tombol Mode Pro (Abu-abu saat belum aktif, Aktif -> Buka di Nusuk) -->
+          <button 
+            id="proModeBtn"
+            onclick="handleProButtonClick()"
+            class="w-full sm:w-auto min-w-[190px] bg-slate-200 hover:bg-slate-300 text-slate-600 text-sm sm:text-base font-bold px-6 py-4 rounded-xl transition shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+            <span id="proModeIcon"></span>
+            <span id="proModeText">Mode Pro</span>
+          </button>
+        </div>
       </div>
 
       <!-- Empty State -->
@@ -177,6 +190,133 @@
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs sm:text-sm text-slate-500">
     <p>&copy; <span id="year"></span> Direktori Kode Nusuk. Terima kasih telah menggunakan kode utama kami.</p>
   </footer>
+
+  <!-- MODAL POPUP: AKTIVASI MODE PRO (PIN 4 DIGIT SUPABASE) -->
+  <div id="proModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 relative animate-pop">
+      <button 
+        onclick="closeProModal()" 
+        aria-label="Tutup popup"
+        class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full p-1.5 transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="text-center mb-5">
+        <span class="inline-block bg-amber-100 text-amber-800 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+          ⚡ Mode Cepat / Pro
+        </span>
+        <h3 class="text-lg font-bold text-slate-800 mb-1">Aktifkan Buka Nusuk Langsung</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Buka kode aktif langsung ke aplikasi Nusuk dengan 1 klik tanpa salin-tempel manual.
+        </p>
+      </div>
+
+      <!-- Pilihan 2 Tombol Utama -->
+      <div id="proChoiceStep" class="flex flex-col gap-3">
+        <button 
+          onclick="showPinInputStep()"
+          class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-sm font-bold py-3 px-4 rounded-xl transition shadow-sm cursor-pointer">
+          🔑 Masukkan PIN
+        </button>
+
+        <a 
+          href="https://lynk.id/a_zawawi79/8dez029y6e94" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="w-full bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-sm font-bold py-3 px-4 rounded-xl transition shadow-sm text-center inline-flex items-center justify-center gap-1.5">
+          <span>🛒 Ambil PIN</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Kotak Input PIN 4 Digit -->
+      <div id="proPinStep" class="hidden">
+        <label for="pinInput" class="block text-xs font-semibold text-slate-600 text-center mb-2">Masukkan 4 digit PIN akses Anda:</label>
+        <input 
+          type="tel" 
+          id="pinInput" 
+          maxlength="4"
+          placeholder="••••"
+          class="w-44 mx-auto block rounded-xl border-2 border-slate-300 px-3 py-2.5 text-2xl font-mono-code font-bold text-center tracking-[0.5em] focus:outline-none focus:border-emerald-600 mb-2"
+        />
+        <p id="pinErrorMsg" class="hidden text-xs text-red-600 font-medium text-center mb-3"></p>
+
+        <div class="flex items-center gap-2 mt-4">
+          <button 
+            onclick="showProChoiceStep()"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+            Kembali
+          </button>
+          <button 
+            id="verifyPinBtn"
+            onclick="verifyPin()"
+            class="flex-1 bg-emerald-700 hover:bg-emerald-800 active:scale-95 disabled:bg-slate-300 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition shadow-sm cursor-pointer">
+            Aktifkan Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POPUP: DASHBOARD OWNER (PIN 9999) -->
+  <div id="adminModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col p-6 shadow-2xl border border-slate-200 relative animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-emerald-900">Dashboard Owner</h3>
+          <p class="text-xs text-slate-500">Statistik trafik &amp; daftar PIN pembeli</p>
+        </div>
+        <button 
+          onclick="closeAdminModal()" 
+          class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full p-1.5 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="bg-slate-100 rounded-xl p-3 text-center">
+          <div id="statUnique" class="text-xl font-extrabold text-emerald-800">...</div>
+          <div class="text-[11px] font-semibold text-slate-500">Pengunjung Unik</div>
+        </div>
+        <div class="bg-slate-100 rounded-xl p-3 text-center">
+          <div id="statTotal" class="text-xl font-extrabold text-emerald-800">...</div>
+          <div class="text-[11px] font-semibold text-slate-500">Total Kunjungan</div>
+        </div>
+        <div class="bg-slate-100 rounded-xl p-3 text-center">
+          <div id="statBuyers" class="text-xl font-extrabold text-emerald-800">...</div>
+          <div class="text-[11px] font-semibold text-slate-500">Total Pembeli</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="text-sm font-bold text-slate-700">Daftar PIN Pembeli</h4>
+        <button 
+          onclick="createManualPin()" 
+          class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+          + Buat PIN Manual
+        </button>
+      </div>
+
+      <div class="overflow-y-auto border border-slate-200 rounded-xl flex-grow">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 text-slate-600 sticky top-0">
+            <tr>
+              <th class="p-2.5 border-b">PIN</th>
+              <th class="p-2.5 border-b">Nama / Email</th>
+              <th class="p-2.5 border-b">Tanggal</th>
+            </tr>
+          </thead>
+          <tbody id="buyerTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL POPUP: BERBAGI KODE -->
   <div id="shareModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -219,36 +359,6 @@
     </div>
   </div>
 
-  <!-- Popup Iklan Kecil (Muncul setelah 10x klik salin) -->
-  <div id="adPopup" class="hidden fixed bottom-5 left-4 right-4 sm:left-5 sm:right-auto sm:max-w-xs bg-white border-2 border-amber-400 rounded-2xl shadow-2xl p-4 z-50 transition-all duration-300">
-    <button 
-      onclick="closeAdPopup()" 
-      aria-label="Tutup iklan"
-      class="absolute top-2.5 right-2.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full p-1 transition cursor-pointer">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-      </svg>
-    </button>
-    <div class="pr-6">
-      <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full mb-1.5">
-        Rekomendasi
-      </span>
-      <p class="text-sm font-semibold text-slate-800 leading-snug mb-3">
-        Butuh tool salin cepat dan otomatis?
-      </p>
-      <a 
-        href="https://lynk.id/a_zawawi79/8dez029y6e94" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-1.5 w-full bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-bold py-2 px-3.5 rounded-lg transition shadow-sm">
-        <span>Ambil disini</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-        </svg>
-      </a>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 bg-emerald-800 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 z-40">
     <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -258,15 +368,25 @@
   </div>
 
   <script>
+    // ========================================================
+    // KONFIGURASI UTAMA (GAS + SUPABASE)
+    // ========================================================
     const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
+    const SUPABASE_URL = "https://efmiecuisqhyvcgcjgrw.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmbWllY3Vpc3FoeXZjZ2NqZ3J3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2ODI3MjUsImV4cCI6MjExMTI1ODcyNX0.O_5n9p0-UB1sLDOPLnwLcUCA18-o4UKkAEGoe_QbMY4";
+    const OWNER_MASTER_PIN = "9999";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     const STORAGE_KEY = "nusuk_used_keys_v1";
+    const PRO_STORAGE_KEY = "nusuk_pro_unlocked_v1";
     const MAIN_CODE = "NG-IYU8KtrS";
 
     let daftarKode = [];
     let currentCode = null;
     let pointerIndex = 0;
-    let copyCount = 0;
     let usedKeys = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let isProActive = localStorage.getItem(PRO_STORAGE_KEY) === "true";
 
     const loadingState = document.getElementById("loadingState");
     const errorState = document.getElementById("errorState");
@@ -275,7 +395,6 @@
     const activeCodeContainer = document.getElementById("activeCodeContainer");
     const currentCodeDisplay = document.getElementById("currentCodeDisplay");
     const emptyState = document.getElementById("emptyState");
-    const adPopup = document.getElementById("adPopup");
 
     const totalKeysCount = document.getElementById("totalKeysCount");
     const availableKeysCount = document.getElementById("availableKeysCount");
@@ -283,6 +402,17 @@
     const resetBtn = document.getElementById("resetBtn");
     const copyNextText = document.getElementById("copyNextText");
 
+    const proModeBtn = document.getElementById("proModeBtn");
+    const proModeIcon = document.getElementById("proModeIcon");
+    const proModeText = document.getElementById("proModeText");
+    const proModal = document.getElementById("proModal");
+    const proChoiceStep = document.getElementById("proChoiceStep");
+    const proPinStep = document.getElementById("proPinStep");
+    const pinInput = document.getElementById("pinInput");
+    const pinErrorMsg = document.getElementById("pinErrorMsg");
+    const verifyPinBtn = document.getElementById("verifyPinBtn");
+
+    const adminModal = document.getElementById("adminModal");
     const shareModal = document.getElementById("shareModal");
     const shareInput = document.getElementById("shareInput");
     const shareResultBox = document.getElementById("shareResultBox");
@@ -298,6 +428,197 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...usedKeys]));
     }
 
+    // ========================================================
+    // 1. PENCATAT PENGUNJUNG KE SUPABASE
+    // ========================================================
+    async function trackVisit() {
+      try {
+        let visitorId = localStorage.getItem("nusuk_visitor_uuid");
+        if (!visitorId) {
+          visitorId = "vis_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10);
+          localStorage.setItem("nusuk_visitor_uuid", visitorId);
+        }
+        await db.from("site_analytics").insert([{ visitor_id: visitorId }]);
+      } catch (e) {
+        console.error("Analytics error:", e);
+      }
+    }
+
+    // ========================================================
+    // 2. LOGIKA MODE PRO & VERIFIKASI PIN SUPABASE
+    // ========================================================
+    function updateProButtonUI() {
+      if (isProActive) {
+        proModeBtn.className = "w-full sm:w-auto min-w-[190px] bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-sm sm:text-base font-bold px-6 py-4 rounded-xl transition shadow-md hover:shadow-lg inline-flex items-center justify-center gap-2 cursor-pointer";
+        proModeIcon.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+        `;
+        proModeText.textContent = "Buka di Nusuk";
+      } else {
+        proModeBtn.className = "w-full sm:w-auto min-w-[190px] bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-600 text-sm sm:text-base font-bold px-6 py-4 rounded-xl transition shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer";
+        proModeIcon.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        `;
+        proModeText.textContent = "Mode Pro";
+      }
+    }
+
+    function handleProButtonClick() {
+      if (!isProActive) {
+        openProModal();
+        return;
+      }
+
+      if (!currentCode) return;
+
+      const targetCode = currentCode;
+      const nusukUrl = `https://services.nusuk.sa/app?p=27&id=${encodeURIComponent(targetCode)}`;
+      window.open(nusukUrl, "_blank", "noopener,noreferrer");
+
+      usedKeys.add(targetCode);
+      pointerIndex++;
+      saveUsedKeys();
+      updateStats();
+      renderCurrentCode();
+      showToast(`Membuka Nusuk dengan kode "${targetCode}"`);
+    }
+
+    function openProModal() {
+      showProChoiceStep();
+      proModal.classList.remove("hidden");
+    }
+
+    function closeProModal() {
+      proModal.classList.add("hidden");
+    }
+
+    function showProChoiceStep() {
+      proPinStep.classList.add("hidden");
+      proChoiceStep.classList.remove("hidden");
+      pinErrorMsg.classList.add("hidden");
+    }
+
+    function showPinInputStep() {
+      proChoiceStep.classList.add("hidden");
+      proPinStep.classList.remove("hidden");
+      pinInput.value = "";
+      pinErrorMsg.classList.add("hidden");
+      pinInput.focus();
+    }
+
+    async function verifyPin() {
+      const pin = pinInput.value.trim();
+      if (pin.length !== 4 || isNaN(pin)) {
+        pinErrorMsg.textContent = "Masukkan 4 digit angka PIN yang valid.";
+        pinErrorMsg.classList.remove("hidden");
+        pinInput.focus();
+        return;
+      }
+
+      // Akses Owner Master PIN
+      if (pin === OWNER_MASTER_PIN) {
+        isProActive = true;
+        localStorage.setItem(PRO_STORAGE_KEY, "true");
+        updateProButtonUI();
+        closeProModal();
+        openAdminModal();
+        return;
+      }
+
+      verifyPinBtn.disabled = true;
+      verifyPinBtn.textContent = "Memeriksa...";
+      pinErrorMsg.classList.add("hidden");
+
+      const { data, error } = await db
+        .from("users")
+        .select("pin_code, buyer_name")
+        .eq("pin_code", pin)
+        .maybeSingle();
+
+      verifyPinBtn.disabled = false;
+      verifyPinBtn.textContent = "Aktifkan Sekarang";
+
+      if (error || !data) {
+        pinErrorMsg.textContent = "PIN tidak ditemukan. Periksa kembali email konfirmasi pembayaran Anda.";
+        pinErrorMsg.classList.remove("hidden");
+        pinInput.focus();
+        return;
+      }
+
+      isProActive = true;
+      localStorage.setItem(PRO_STORAGE_KEY, "true");
+      updateProButtonUI();
+      closeProModal();
+
+      const nama = data.buyer_name ? `, ${data.buyer_name}` : "";
+      showToast(`Mode Pro aktif${nama}! Tombol Buka di Nusuk siap digunakan.`);
+    }
+
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPin();
+    });
+
+    // ========================================================
+    // 3. DASHBOARD OWNER (ADMIN)
+    // ========================================================
+    async function openAdminModal() {
+      adminModal.classList.remove("hidden");
+
+      const { data: visits } = await db.from("site_analytics").select("visitor_id");
+      if (visits) {
+        document.getElementById("statTotal").textContent = formatNumber(visits.length);
+        document.getElementById("statUnique").textContent = formatNumber(new Set(visits.map(v => v.visitor_id)).size);
+      }
+
+      const { data: buyers } = await db
+        .from("users")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (buyers) {
+        document.getElementById("statBuyers").textContent = formatNumber(buyers.length);
+        document.getElementById("buyerTableBody").innerHTML = buyers.map(b => `
+          <tr>
+            <td class="p-2.5 font-mono-code font-bold text-emerald-800">${b.pin_code}</td>
+            <td class="p-2.5">
+              <div class="font-semibold text-slate-700">${b.buyer_name || "-"}</div>
+              <div class="text-[11px] text-slate-400">${b.buyer_email || ""}</div>
+            </td>
+            <td class="p-2.5 text-slate-500">${new Date(b.created_at).toLocaleDateString("id-ID")}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function closeAdminModal() {
+      adminModal.classList.add("hidden");
+    }
+
+    async function createManualPin() {
+      const buyerName = prompt("Nama pembeli (opsional):") || "Manual User";
+      const newPin = Math.floor(1000 + Math.random() * 9000).toString();
+      if (newPin === OWNER_MASTER_PIN) return;
+
+      const { error } = await db.from("users").insert([{
+        pin_code: newPin,
+        buyer_name: buyerName
+      }]);
+
+      if (error) {
+        alert("Gagal membuat PIN (coba klik lagi): " + error.message);
+      } else {
+        alert("PIN baru berhasil dibuat: " + newPin);
+        openAdminModal();
+      }
+    }
+
+    // ========================================================
+    // 4. LOGIKA DATA KODE NUSUK
+    // ========================================================
     function findNextAvailableCode() {
       for (let i = pointerIndex; i < daftarKode.length; i++) {
         const code = daftarKode[i];
@@ -361,7 +682,6 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
-        // Mendukung format array string maupun array object
         daftarKode = Array.isArray(data)
           ? data.map(item => (typeof item === "string" ? item : item.kode)).filter(Boolean)
           : [];
@@ -380,13 +700,6 @@
       }
     }
 
-    function trackCopyAndCheckAd() {
-      copyCount++;
-      if (copyCount % 10 === 0) {
-        adPopup.classList.remove("hidden");
-      }
-    }
-
     function copyCurrentAndNext() {
       if (!currentCode) return;
 
@@ -395,7 +708,6 @@
         usedKeys.add(copiedCode);
         pointerIndex++;
         saveUsedKeys();
-        trackCopyAndCheckAd();
         updateStats();
         renderCurrentCode();
 
@@ -413,7 +725,6 @@
         const originalHTML = btn.innerHTML;
         btn.innerHTML = `<span>Tersalin ✓</span>`;
         showToast(`${label} berhasil disalin!`);
-        trackCopyAndCheckAd();
 
         setTimeout(() => {
           btn.innerHTML = originalHTML;
@@ -421,10 +732,9 @@
       });
     }
 
-    function closeAdPopup() {
-      adPopup.classList.add("hidden");
-    }
-
+    // ========================================================
+    // 5. FITUR BERBAGI KODE
+    // ========================================================
     function openShareModal() {
       shareInput.value = "";
       shareResultBox.classList.add("hidden");
@@ -554,7 +864,16 @@
     shareModal.addEventListener("click", (e) => {
       if (e.target === shareModal) closeShareModal();
     });
+    proModal.addEventListener("click", (e) => {
+      if (e.target === proModal) closeProModal();
+    });
+    adminModal.addEventListener("click", (e) => {
+      if (e.target === adminModal) closeAdminModal();
+    });
 
+    // Inisialisasi
+    trackVisit();
+    updateProButtonUI();
     loadData();
   </script>
 </body>
