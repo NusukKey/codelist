@@ -379,6 +379,7 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const STORAGE_KEY = "nusuk_used_keys_v1";
+    const CACHE_CODES_KEY = "nusuk_codes_cache_v1";
     const PRO_STORAGE_KEY = "nusuk_pro_unlocked_v1";
     const MAIN_CODE = "NG-IYU8KtrS";
 
@@ -673,30 +674,65 @@
     }
 
     async function loadData() {
-      loadingState.classList.remove("hidden");
-      mainKeyCard.classList.add("hidden");
-      errorState.classList.add("hidden");
+      // 1. Tampilkan instan dari cache HP jika sudah pernah membuka halaman ini
+      let hasCache = false;
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_CODES_KEY) || "null");
+        if (Array.isArray(cached) && cached.length > 0) {
+          daftarKode = cached;
+          pointerIndex = 0;
+          loadingState.classList.add("hidden");
+          errorState.classList.add("hidden");
+          mainKeyCard.classList.remove("hidden");
+          updateStats();
+          renderCurrentCode();
+          hasCache = true;
+        }
+      } catch (e) {
+        console.warn("Cache tidak valid:", e);
+      }
 
+      if (!hasCache) {
+        loadingState.classList.remove("hidden");
+        mainKeyCard.classList.add("hidden");
+        errorState.classList.add("hidden");
+      }
+
+      // 2. Ambil data terbaru di latar belakang tanpa mengganggu layar
       try {
         const res = await fetch(GAS_URL);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
-        daftarKode = Array.isArray(data)
+        const freshCodes = Array.isArray(data)
           ? data.map(item => (typeof item === "string" ? item : item.kode)).filter(Boolean)
           : [];
-        pointerIndex = 0;
 
-        loadingState.classList.add("hidden");
-        mainKeyCard.classList.remove("hidden");
+        if (freshCodes.length > 0) {
+          daftarKode = freshCodes;
+          try {
+            localStorage.setItem(CACHE_CODES_KEY, JSON.stringify(freshCodes));
+          } catch (e) {
+            // Abaikan jika memori browser penuh
+          }
 
-        updateStats();
-        renderCurrentCode();
+          if (!hasCache) {
+            pointerIndex = 0;
+            loadingState.classList.add("hidden");
+            mainKeyCard.classList.remove("hidden");
+            renderCurrentCode();
+          } else if (!currentCode) {
+            renderCurrentCode();
+          }
+          updateStats();
+        }
       } catch (err) {
-        loadingState.classList.add("hidden");
-        errorState.classList.remove("hidden");
-        errorMessage.textContent = "Tidak dapat terhubung ke server data. Silakan coba lagi nanti.";
         console.error(err);
+        if (!hasCache) {
+          loadingState.classList.add("hidden");
+          errorState.classList.remove("hidden");
+          errorMessage.textContent = "Tidak dapat terhubung ke server data. Silakan coba lagi nanti.";
+        }
       }
     }
 
@@ -813,6 +849,7 @@
 
         if (Array.isArray(result.added) && result.added.length > 0) {
           daftarKode.push(...result.added);
+          try { localStorage.setItem(CACHE_CODES_KEY, JSON.stringify(daftarKode)); } catch (e) {}
           updateStats();
           if (!currentCode) renderCurrentCode();
         }
