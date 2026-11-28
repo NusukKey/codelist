@@ -1,3 +1,4 @@
+//    const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,68 +6,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kumpulan Kode Nusuk - Siap Salin</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-pop { animation: popIn 0.2s ease-out; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white py-9 px-4 shadow-lg">
-    <div class="max-w-5xl mx-auto text-center">
-      <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">
+  <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white py-7 px-4 shadow-md">
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-semibold px-3 py-0.5 rounded-full mb-2 uppercase tracking-wider">
         Live Update
       </span>
-      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-2">
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight mb-1.5">
         Direktori Kode Nusuk
       </h1>
-      <p class="text-emerald-100 max-w-xl mx-auto text-sm md:text-base">
-        Gunakan kode utama di bawah ini atau salin kode lainnya untuk membuka soal kuis Nusuk.
+      <p class="text-emerald-100 max-w-lg mx-auto text-xs md:text-sm">
+        Gunakan kode utama di bawah ini, lalu salin kode lainnya satu per satu dengan cepat.
       </p>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-5xl w-full mx-auto px-4 py-7 flex-grow">
+  <main class="max-w-3xl w-full mx-auto px-4 py-6 flex-grow flex flex-col justify-center">
 
     <!-- FEATURED CARD: KODE & LINK AFFILIATE UTAMA -->
-    <section class="mb-7">
-      <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-5 md:p-6 text-white shadow-xl border-2 border-amber-400/70">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          
-          <!-- Info -->
-          <div class="max-w-xl">
-            <span class="inline-block bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-2.5">
+    <section class="mb-6">
+      <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-4 md:p-5 text-white shadow-lg border-2 border-amber-400/70">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-md">
+            <span class="inline-block bg-amber-400 text-emerald-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide mb-2">
               ★ Kode Utama
             </span>
-            <h2 class="text-xl md:text-2xl font-bold mb-1.5">
+            <h2 class="text-base md:text-lg font-bold mb-1">
               Dukung &amp; Buka Kunci Kuis Baru Bersama
             </h2>
-            <p class="text-emerald-100/90 text-sm leading-relaxed">
-              Silakan gunakan kode atau klik link Nusuk di samping terlebih dahulu. Setiap kali Anda menggunakan kode ini, saya mendapatkan <strong>1 kunci tambahan</strong> untuk membuka soal kuis baru dan terus membagikan kode lainnya di halaman ini.
+            <p class="text-emerald-100/90 text-xs leading-relaxed">
+              Gunakan kode atau klik link Nusuk di samping terlebih dahulu agar saya mendapat <strong>1 kunci tambahan</strong> untuk terus menambah kode aktif di sini.
             </p>
           </div>
 
-          <!-- Box Kode & Tombol Aksi -->
-          <div class="w-full md:w-80 shrink-0 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 flex flex-col gap-3">
-            <div class="bg-emerald-950/60 border border-dashed border-amber-400/50 rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <code class="font-mono-code text-base font-bold text-amber-300 tracking-wide select-all">NG-IYU8KtrS</code>
+          <div class="w-full md:w-72 shrink-0 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-3 flex flex-col gap-2.5">
+            <div class="bg-emerald-950/60 border border-dashed border-amber-400/50 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+              <code class="font-mono-code text-sm font-bold text-amber-300 tracking-wide select-all">NG-IYU8KtrS</code>
               <button 
                 data-code="NG-IYU8KtrS"
-                onclick="copyCode(this, 'Kode utama', false)"
-                class="shrink-0 bg-amber-400 hover:bg-amber-300 active:scale-95 text-emerald-950 text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
-                Salin Kode
+                onclick="copyStaticCode(this, 'Kode utama')"
+                class="shrink-0 bg-amber-400 hover:bg-amber-300 active:scale-95 text-emerald-950 text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                Salin
               </button>
             </div>
-
             <div class="flex gap-2">
               <a 
                 href="https://services.nusuk.sa/app?p=27&id=NG-IYU8KtrS" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="flex-1 bg-white hover:bg-emerald-50 active:scale-95 text-emerald-900 text-xs font-bold py-2.5 px-3 rounded-lg transition text-center flex items-center justify-center gap-1.5 shadow">
+                class="flex-1 bg-white hover:bg-emerald-50 active:scale-95 text-emerald-900 text-xs font-bold py-2 px-3 rounded-lg transition text-center flex items-center justify-center gap-1.5 shadow">
                 <span>Buka Link Nusuk</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -74,42 +76,91 @@
               </a>
               <button 
                 data-code="https://services.nusuk.sa/app?p=27&id=NG-IYU8KtrS"
-                onclick="copyCode(this, 'Link Nusuk', false)"
-                title="Salin Link"
-                class="bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-semibold py-2.5 px-3 rounded-lg transition cursor-pointer">
+                onclick="copyStaticCode(this, 'Link Nusuk')"
+                class="bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-semibold py-2 px-3 rounded-lg transition cursor-pointer">
                 Salin Link
               </button>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- INFO JUMLAH KEY & TOMBOL AKSI -->
-    <section id="statsBar" class="hidden sticky top-3 z-30 mb-6 bg-white/95 backdrop-blur border border-slate-200 rounded-xl px-4 py-3 shadow-md flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm">
-        <div class="flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-          <span class="text-slate-500">Total:</span>
+    <!-- Filter Kategori (otomatis sembunyi jika hanya Umum) -->
+    <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-5 empty:hidden"></div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm text-center animate-pulse">
+      <div class="h-4 w-40 bg-slate-200 rounded mx-auto mb-5"></div>
+      <div class="h-14 w-64 bg-slate-200 rounded-xl mx-auto mb-6"></div>
+      <div class="h-12 w-56 bg-slate-200 rounded-xl mx-auto"></div>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="hidden text-center py-10 bg-red-50 border border-red-200 rounded-2xl p-6">
+      <p class="text-red-700 font-semibold mb-1">Gagal memuat daftar kode</p>
+      <p id="errorMessage" class="text-red-600 text-sm mb-4">Terjadi gangguan koneksi. Silakan coba lagi beberapa saat.</p>
+      <button onclick="loadData()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+        Coba Lagi
+      </button>
+    </div>
+
+    <!-- KARTU FOKUS: 1 KODE BESAR DI TENGAH -->
+    <section id="mainKeyCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg text-center">
+      
+      <!-- Statistik Singkat -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-xs sm:text-sm mb-6 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-full">
+          <span class="text-slate-500">Total Kode:</span>
           <strong id="totalKeysCount" class="text-slate-800 font-bold">0</strong>
         </div>
-        <div class="flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span class="text-slate-500">Tersedia:</span>
-          <strong id="availableKeysCount" class="text-emerald-700 font-bold">0</strong>
+        <div class="flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-emerald-700">Sisa:</span>
+          <strong id="availableKeysCount" class="text-emerald-800 font-bold">0</strong>
         </div>
-        <div class="flex items-center gap-1.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <span class="text-slate-500">Digunakan:</span>
-          <strong id="usedKeysCount" class="text-amber-600 font-bold">0</strong>
+        <div class="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-full">
+          <span class="text-amber-700">Terpakai:</span>
+          <strong id="usedKeysCount" class="text-amber-800 font-bold">0</strong>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+      <!-- Area Kode Aktif -->
+      <div id="activeCodeContainer">
+        <p id="currentCodeTitle" class="hidden text-sm font-semibold text-slate-600 mb-2"></p>
+        
+        <div class="bg-slate-50 border-2 border-dashed border-emerald-300 rounded-2xl py-6 px-4 mb-6">
+          <code id="currentCodeDisplay" class="font-mono-code text-3xl sm:text-5xl font-bold text-emerald-900 tracking-wider select-all break-all">
+            ---
+          </code>
+        </div>
+
+        <button 
+          id="copyNextBtn"
+          onclick="copyCurrentAndNext()"
+          class="w-full sm:w-auto min-w-[260px] bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-sm sm:text-base font-bold px-8 py-4 rounded-xl transition shadow-md hover:shadow-lg inline-flex items-center justify-center gap-2.5 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span id="copyNextText">Salin Key Berikutnya</span>
+        </button>
+      </div>
+
+      <!-- Empty State (Jika semua kode sudah terpakai) -->
+      <div id="emptyState" class="hidden py-6">
+        <p class="text-slate-600 font-semibold text-base mb-4">Semua kode sudah selesai digunakan.</p>
+        <button 
+          onclick="resetUsedKeys()" 
+          class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-5 py-3 rounded-xl transition cursor-pointer">
+          ↺ Reset &amp; Muat Ulang Semua Kode
+        </button>
+      </div>
+
+      <!-- Tombol Tambahan (Berbagi Kode & Reset) -->
+      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
         <button 
           onclick="openShareModal()"
-          class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold px-3.5 py-2.5 rounded-lg transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+          class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition shadow-sm inline-flex items-center gap-1.5 cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
           </svg>
@@ -117,59 +168,19 @@
         </button>
 
         <button 
-          id="copyNextBtn"
-          onclick="copyNextKey()"
-          class="flex-1 sm:flex-initial bg-emerald-700 hover:bg-emerald-800 active:scale-95 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold px-4 py-2.5 rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-          </svg>
-          <span id="copyNextText">Salin Key Berikutnya</span>
-        </button>
-
-        <button 
           id="resetBtn"
           onclick="resetUsedKeys()" 
-          title="Reset Riwayat"
-          class="hidden text-xs font-semibold text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 px-3 py-2.5 rounded-lg transition cursor-pointer">
-          ↺ Reset
+          class="hidden text-xs font-semibold text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 px-3.5 py-2.5 rounded-lg transition cursor-pointer">
+          ↺ Reset Riwayat
         </button>
       </div>
+
     </section>
-
-    <!-- Filter Kategori -->
-    <div id="categoryFilters" class="flex flex-wrap justify-center gap-2 mb-6 empty:hidden"></div>
-
-    <!-- Loading Skeleton -->
-    <div id="loadingState" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-24"></div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-24"></div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 animate-pulse h-24"></div>
-    </div>
-
-    <!-- Error State -->
-    <div id="errorState" class="hidden text-center py-10 bg-red-50 border border-red-200 rounded-2xl p-6 max-w-lg mx-auto">
-      <p class="text-red-700 font-semibold mb-1">Gagal memuat daftar kode</p>
-      <p id="errorMessage" class="text-red-600 text-sm mb-4">Terjadi gangguan koneksi. Silakan coba lagi beberapa saat.</p>
-      <button onclick="loadData()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
-        Coba Lagi
-      </button>
-    </div>
-
-    <!-- Grid Kode -->
-    <div id="codeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 hidden"></div>
-
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-10 bg-white border border-slate-200 rounded-2xl p-6">
-      <p class="text-slate-600 font-medium mb-2">Semua key pada kategori ini sudah digunakan.</p>
-      <button onclick="resetUsedKeys()" class="text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-4 py-2 rounded-lg transition cursor-pointer">
-        Tampilkan Kembali Semua Key
-      </button>
-    </div>
 
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-5 text-center text-sm text-slate-500">
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs sm:text-sm text-slate-500">
     <p>&copy; <span id="year"></span> Direktori Kode Nusuk. Terima kasih telah menggunakan kode utama kami.</p>
   </footer>
 
@@ -196,7 +207,6 @@
         placeholder="Contoh:&#10;NG-Ab12Cd34&#10;https://services.nusuk.sa/app?p=27&id=NG-Xy98Zw76"
         class="w-full rounded-xl border border-slate-300 p-3 text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 resize-y mb-3"></textarea>
 
-      <!-- Ringkasan Hasil Validasi -->
       <div id="shareResultBox" class="hidden mb-4 rounded-xl p-3.5 text-xs border space-y-1.5"></div>
 
       <div class="flex items-center justify-end gap-2">
@@ -257,30 +267,32 @@
     // ========================================================
     // TEMPEL URL WEB APP DI BAWAH INI
     // ========================================================
-   
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
-
+    //    const GAS_URL = "https://script.google.com/macros/s/AKfycbwCygk07uqPazF8iorGAU9xk_ZLAlmVywY3EKVGP3KrVIqsyHE_qjMbe9ymmBi_vwCN/exec";
     const STORAGE_KEY = "nusuk_used_keys_v1";
     const MAIN_CODE = "NG-IYU8KtrS";
 
     let daftarKode = [];
     let activeCategory = "";
+    let currentItem = null;
+    let pointerIndex = 0;
     let copyCount = 0;
     let usedKeys = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 
-    const grid = document.getElementById("codeGrid");
     const loadingState = document.getElementById("loadingState");
     const errorState = document.getElementById("errorState");
     const errorMessage = document.getElementById("errorMessage");
+    const mainKeyCard = document.getElementById("mainKeyCard");
+    const activeCodeContainer = document.getElementById("activeCodeContainer");
+    const currentCodeDisplay = document.getElementById("currentCodeDisplay");
+    const currentCodeTitle = document.getElementById("currentCodeTitle");
     const emptyState = document.getElementById("emptyState");
     const filterContainer = document.getElementById("categoryFilters");
     const adPopup = document.getElementById("adPopup");
-    const statsBar = document.getElementById("statsBar");
+
     const totalKeysCount = document.getElementById("totalKeysCount");
     const availableKeysCount = document.getElementById("availableKeysCount");
     const usedKeysCount = document.getElementById("usedKeysCount");
     const resetBtn = document.getElementById("resetBtn");
-    const copyNextBtn = document.getElementById("copyNextBtn");
     const copyNextText = document.getElementById("copyNextText");
 
     const shareModal = document.getElementById("shareModal");
@@ -289,6 +301,10 @@
     const submitShareBtn = document.getElementById("submitShareBtn");
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    function formatNumber(num) {
+      return Number(num).toLocaleString("id-ID");
+    }
 
     function escapeHTML(str) {
       return String(str).replace(/[&<>"']/g, m => ({
@@ -300,50 +316,109 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...usedKeys]));
     }
 
-    function getAvailableCodes() {
-      return daftarKode.filter(item => {
+    function getValidCategories() {
+      const catSet = new Set();
+      for (let i = 0; i < daftarKode.length; i++) {
+        const cat = daftarKode[i].kategori;
+        if (cat && cat.toLowerCase() !== "umum") catSet.add(cat);
+      }
+      return [...catSet];
+    }
+
+    // Cari 1 kode berikutnya secara cepat (efisien untuk puluhan ribu data)
+    function findNextAvailableItem() {
+      for (let i = pointerIndex; i < daftarKode.length; i++) {
+        const item = daftarKode[i];
         const matchCategory = activeCategory ? item.kategori === activeCategory : true;
-        const notUsed = !usedKeys.has(item.kode);
-        return matchCategory && notUsed;
-      });
+        if (matchCategory && !usedKeys.has(item.kode)) {
+          pointerIndex = i;
+          return item;
+        }
+      }
+      return null;
     }
 
     function updateStats() {
       const total = daftarKode.length;
-      const used = daftarKode.filter(item => usedKeys.has(item.kode)).length;
+      let used = 0;
+      for (let i = 0; i < total; i++) {
+        if (usedKeys.has(daftarKode[i].kode)) used++;
+      }
       const available = total - used;
-      const availableInView = getAvailableCodes().length;
 
-      totalKeysCount.textContent = total;
-      availableKeysCount.textContent = available;
-      usedKeysCount.textContent = used;
+      totalKeysCount.textContent = formatNumber(total);
+      availableKeysCount.textContent = formatNumber(available);
+      usedKeysCount.textContent = formatNumber(used);
 
-      statsBar.classList.remove("hidden");
       resetBtn.classList.toggle("hidden", used === 0);
+    }
 
-      copyNextBtn.disabled = availableInView === 0;
-      copyNextText.textContent = availableInView === 0 ? "Semua Key Terpakai" : "Salin Key Berikutnya";
+    function renderCurrentCode() {
+      currentItem = findNextAvailableItem();
+
+      if (!currentItem) {
+        activeCodeContainer.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      activeCodeContainer.classList.remove("hidden");
+
+      if (currentItem.judul) {
+        currentCodeTitle.textContent = currentItem.judul;
+        currentCodeTitle.classList.remove("hidden");
+      } else {
+        currentCodeTitle.classList.add("hidden");
+      }
+
+      // Animasi transisi halus saat kode berganti
+      currentCodeDisplay.classList.remove("animate-pop");
+      void currentCodeDisplay.offsetWidth;
+      currentCodeDisplay.textContent = currentItem.kode;
+      currentCodeDisplay.classList.add("animate-pop");
+    }
+
+    function renderCategories() {
+      const categories = getValidCategories();
+      if (categories.length === 0) {
+        filterContainer.innerHTML = "";
+        return;
+      }
+
+      filterContainer.innerHTML = categories.map(cat => `
+        <button 
+          onclick="setCategory('${escapeHTML(cat)}')"
+          class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
+            activeCategory === cat 
+              ? 'bg-emerald-700 text-white shadow-md' 
+              : 'bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
+          }">
+          ${escapeHTML(cat)}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      pointerIndex = 0;
+      renderCategories();
+      renderCurrentCode();
     }
 
     function resetUsedKeys() {
       usedKeys.clear();
+      pointerIndex = 0;
       saveUsedKeys();
       updateStats();
-      renderCodes();
-      showToast("Riwayat key berhasil direset!");
-    }
-
-    function getValidCategories() {
-      return [...new Set(daftarKode.map(item => item.kategori))]
-        .filter(cat => cat && cat.toLowerCase() !== "umum");
+      renderCurrentCode();
+      showToast("Riwayat kode berhasil direset!");
     }
 
     async function loadData() {
       loadingState.classList.remove("hidden");
-      grid.classList.add("hidden");
+      mainKeyCard.classList.add("hidden");
       errorState.classList.add("hidden");
-      emptyState.classList.add("hidden");
-      statsBar.classList.add("hidden");
 
       if (!GAS_URL || GAS_URL === "TEMPEL_URL_WEB_APP_GAS_DI_SINI") {
         loadingState.classList.add("hidden");
@@ -360,13 +435,14 @@
         daftarKode = Array.isArray(data) ? data : [];
         const categories = getValidCategories();
         activeCategory = categories.length > 0 ? categories[0] : "";
+        pointerIndex = 0;
 
         loadingState.classList.add("hidden");
-        grid.classList.remove("hidden");
+        mainKeyCard.classList.remove("hidden");
 
         updateStats();
         renderCategories();
-        renderCodes();
+        renderCurrentCode();
       } catch (err) {
         loadingState.classList.add("hidden");
         errorState.classList.remove("hidden");
@@ -375,72 +451,52 @@
       }
     }
 
-    function renderCategories() {
-      const categories = getValidCategories();
-      if (categories.length === 0) {
-        filterContainer.innerHTML = "";
-        return;
+    // ========================================================
+    // FUNGSI SALIN & IKLAN
+    // ========================================================
+    function trackCopyAndCheckAd() {
+      copyCount++;
+      if (copyCount % 10 === 0) {
+        adPopup.classList.remove("hidden");
       }
-
-      filterContainer.innerHTML = categories.map(cat => `
-        <button 
-          onclick="setCategory('${escapeHTML(cat)}')"
-          class="px-4 py-2 rounded-full text-sm font-medium transition ${
-            activeCategory === cat 
-              ? 'bg-emerald-700 text-white shadow-md' 
-              : 'bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
-          }">
-          ${escapeHTML(cat)}
-        </button>
-      `).join("");
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      updateStats();
-      renderCategories();
-      renderCodes();
+    function copyCurrentAndNext() {
+      if (!currentItem) return;
+
+      const copiedCode = currentItem.kode;
+      navigator.clipboard.writeText(copiedCode).then(() => {
+        usedKeys.add(copiedCode);
+        pointerIndex++;
+        saveUsedKeys();
+        trackCopyAndCheckAd();
+        updateStats();
+        renderCurrentCode();
+
+        showToast(`Kode "${copiedCode}" berhasil disalin!`);
+        copyNextText.textContent = "Tersalin ✓ Lanjut...";
+        setTimeout(() => {
+          copyNextText.textContent = "Salin Key Berikutnya";
+        }, 700);
+      });
     }
 
-    function renderCodes() {
-      const filtered = getAvailableCodes();
+    function copyStaticCode(btn, label) {
+      const text = btn.dataset.code;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = `<span>Tersalin ✓</span>`;
+        showToast(`${label} berhasil disalin!`);
+        trackCopyAndCheckAd();
 
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
-        return;
-      }
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+        }, 1200);
+      });
+    }
 
-      emptyState.classList.add("hidden");
-      grid.innerHTML = filtered.map(item => {
-        const judulHTML = item.judul
-          ? `<h3 class="font-bold text-slate-800 text-sm mb-1">${escapeHTML(item.judul)}</h3>`
-          : "";
-        const deskripsiHTML = item.deskripsi
-          ? `<p class="text-slate-500 text-xs mb-3 leading-relaxed">${escapeHTML(item.deskripsi)}</p>`
-          : "";
-        const infoWrapper = (judulHTML || deskripsiHTML)
-          ? `<div class="${!item.deskripsi ? 'mb-2.5' : ''}">${judulHTML}${deskripsiHTML}</div>`
-          : "";
-
-        return `
-          <div class="key-card bg-white rounded-xl p-4 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between">
-            ${infoWrapper}
-            <div class="bg-slate-100 border border-dashed border-slate-300 rounded-lg p-2.5 flex items-center justify-between gap-2">
-              <code class="font-mono-code text-sm font-semibold text-emerald-900 truncate select-all">${escapeHTML(item.kode)}</code>
-              <button 
-                data-code="${escapeHTML(item.kode)}"
-                onclick="copyCode(this, 'Kode', true)"
-                class="shrink-0 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                </svg>
-                <span>Salin</span>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
+    function closeAdPopup() {
+      adPopup.classList.add("hidden");
     }
 
     // ========================================================
@@ -458,7 +514,6 @@
     }
 
     function extractValidCodes(rawText) {
-      // Menangkap kode tepat 11 karakter: NG- diikuti 8 huruf/angka
       const regex = /(?:^|[^A-Za-z0-9])(NG-[A-Za-z0-9]{8})(?=$|[^A-Za-z0-9])/g;
       const matches = [];
       let match;
@@ -475,15 +530,17 @@
         return;
       }
 
-      // 1. Saring hanya kode valid (NG-xxxxxxxx, 11 karakter)
       const extracted = extractValidCodes(rawText);
       if (extracted.length === 0) {
         showShareResult("Tidak ditemukan kode valid. Pastikan kode diawali <strong>NG-</strong> dengan total <strong>11 karakter</strong>.", "error");
         return;
       }
 
-      // 2. Cek duplikat lokal (terhadap daftar saat ini & duplikat dalam input yang sama)
-      const existingSet = new Set([MAIN_CODE, ...daftarKode.map(item => item.kode)]);
+      const existingSet = new Set([MAIN_CODE]);
+      for (let i = 0; i < daftarKode.length; i++) {
+        existingSet.add(daftarKode[i].kode);
+      }
+
       const uniqueNewCodes = [];
       let localDuplicateCount = 0;
 
@@ -500,12 +557,11 @@
         showShareResult(`
           <div class="font-semibold text-amber-800">Semua kode ditolak karena sudah ada (duplikat).</div>
           <div class="text-slate-600">• Kode valid tersimpan: <strong>0</strong></div>
-          <div class="text-amber-700">• Ditolak (duplikat): <strong>${localDuplicateCount}</strong></div>
+          <div class="text-amber-700">• Ditolak (duplikat): <strong>${formatNumber(localDuplicateCount)}</strong></div>
         `, "warning");
         return;
       }
 
-      // 3. Kirim kode valid ke server untuk disimpan permanen
       submitShareBtn.disabled = true;
       submitShareBtn.textContent = "Menyimpan...";
 
@@ -526,7 +582,6 @@
         const totalAdded = result.addedCount || 0;
         const totalDuplicate = localDuplicateCount + (result.duplicateCount || 0);
 
-        // Tambahkan langsung ke daftar halaman agar jumlah otomatis bertambah
         if (Array.isArray(result.added) && result.added.length > 0) {
           result.added.forEach(kode => {
             daftarKode.push({
@@ -538,18 +593,18 @@
             });
           });
           updateStats();
-          renderCodes();
+          if (!currentItem) renderCurrentCode();
         }
 
         showShareResult(`
           <div class="font-semibold text-emerald-800">Proses selesai! Terima kasih sudah berbagi.</div>
-          <div class="text-emerald-700">• Kode valid &amp; tersimpan: <strong>${totalAdded}</strong></div>
-          <div class="text-amber-700">• Ditolak (duplikat): <strong>${totalDuplicate}</strong></div>
+          <div class="text-emerald-700">• Kode valid &amp; tersimpan: <strong>${formatNumber(totalAdded)}</strong></div>
+          <div class="text-amber-700">• Ditolak (duplikat): <strong>${formatNumber(totalDuplicate)}</strong></div>
         `, "success");
 
         shareInput.value = "";
         if (totalAdded > 0) {
-          showToast(`${totalAdded} kode baru berhasil ditambahkan!`);
+          showToast(`${formatNumber(totalAdded)} kode baru berhasil ditambahkan!`);
         }
 
       } catch (err) {
@@ -574,69 +629,6 @@
       shareResultBox.classList.remove("hidden");
     }
 
-    // ========================================================
-    // FUNGSI SALIN & IKLAN
-    // ========================================================
-    function trackCopyAndCheckAd() {
-      copyCount++;
-      if (copyCount % 10 === 0) {
-        adPopup.classList.remove("hidden");
-      }
-    }
-
-    function copyNextKey() {
-      const available = getAvailableCodes();
-      if (available.length === 0) return;
-
-      const nextKey = available[0].kode;
-      navigator.clipboard.writeText(nextKey).then(() => {
-        usedKeys.add(nextKey);
-        saveUsedKeys();
-        trackCopyAndCheckAd();
-        updateStats();
-        renderCodes();
-
-        showToast(`Key "${nextKey}" berhasil disalin!`);
-        copyNextText.textContent = "Tersalin ✓";
-        setTimeout(() => {
-          updateStats();
-        }, 900);
-      });
-    }
-
-    function copyCode(btn, label = "Kode", hideAfterCopy = false) {
-      const text = btn.dataset.code;
-      navigator.clipboard.writeText(text).then(() => {
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = `<span>Tersalin ✓</span>`;
-        showToast(`${label} berhasil disalin!`);
-        trackCopyAndCheckAd();
-
-        if (hideAfterCopy) {
-          usedKeys.add(text);
-          saveUsedKeys();
-          updateStats();
-
-          const card = btn.closest(".key-card");
-          if (card) {
-            card.classList.add("opacity-0", "scale-95");
-          }
-
-          setTimeout(() => {
-            renderCodes();
-          }, 300);
-        } else {
-          setTimeout(() => {
-            btn.innerHTML = originalHTML;
-          }, 1500);
-        }
-      });
-    }
-
-    function closeAdPopup() {
-      adPopup.classList.add("hidden");
-    }
-
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -645,10 +637,9 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add("translate-y-20", "opacity-0");
-      }, 2500);
+      }, 2200);
     }
 
-    // Tutup modal jika klik area gelap di luar kotak
     shareModal.addEventListener("click", (e) => {
       if (e.target === shareModal) closeShareModal();
     });
