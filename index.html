@@ -435,16 +435,29 @@
     async function trackVisit() {
       try {
         let visitorId = localStorage.getItem("nusuk_visitor_uuid");
-        if (!visitorId) {
+        const isNewVisitor = !visitorId;
+
+        if (isNewVisitor) {
           visitorId = "vis_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10);
           localStorage.setItem("nusuk_visitor_uuid", visitorId);
         }
+
+        // 1. Kirim ke Google Sheets (Sheet "Counter") di latar belakang
+        fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "track_visit",
+            is_new: isNewVisitor
+          })
+        }).catch(err => console.error("Sheet counter error:", err));
+
+        // 2. Tetap catat ke Supabase
         await db.from("site_analytics").insert([{ visitor_id: visitorId }]);
       } catch (e) {
         console.error("Analytics error:", e);
       }
     }
-
     // ========================================================
     // 2. LOGIKA MODE PRO & VERIFIKASI PIN SUPABASE
     // ========================================================
