@@ -29,7 +29,7 @@
         Direktori Kode Nusuk
       </h1>
       <p class="text-emerald-100 max-w-lg mx-auto text-xs md:text-sm">
-        Berbagi Kode setiap hari. 
+        Berbagi Kode setiap hari.
       </p>
     </div>
   </header>
@@ -105,7 +105,7 @@
     <!-- KARTU FOKUS: 1 KODE BESAR DI TENGAH -->
     <section id="mainKeyCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg text-center">
       
-    <!-- Statistik Singkat -->
+      <!-- Statistik Singkat -->
       <div class="flex flex-nowrap items-center justify-center gap-1.5 sm:gap-4 text-[11px] sm:text-sm mb-6 pb-4 border-b border-slate-100 overflow-x-auto">
         <div class="flex items-center gap-1 bg-slate-100 px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap shrink-0">
           <span class="text-slate-500">Total Kode:</span>
@@ -130,7 +130,7 @@
           </code>
         </div>
 
-        <!-- Baris Tombol Utama: Salin Key Berikutnya + Mode Pro / Buka di Nusuk -->
+        <!-- Baris Tombol Utama: Salin Key Berikutnya + Mode Pro / Buka Nusuk -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button 
             id="copyNextBtn"
@@ -142,7 +142,7 @@
             <span id="copyNextText">Salin Key Berikutnya</span>
           </button>
 
-          <!-- Tombol Mode Pro (Abu-abu saat belum aktif, Aktif -> Buka di Nusuk) -->
+          <!-- Tombol Mode Pro (Abu-abu saat belum aktif, Aktif -> Buka Nusuk) -->
           <button 
             id="proModeBtn"
             onclick="handleProButtonClick()"
@@ -379,12 +379,12 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const STORAGE_KEY = "nusuk_used_keys_v1";
-    const CACHE_CODES_KEY = "nusuk_codes_cache_v1";
+    const CACHE_CODES_KEY = "nusuk_codes_cache_v2";
     const PRO_STORAGE_KEY = "nusuk_pro_unlocked_v1";
     const MAIN_CODE = "NG-IYU8KtrS";
 
-    let daftarKode = [];
-    let currentCode = null;
+    let daftarKode = []; // Berisi objek { kode, salin }
+    let currentItem = null;
     let pointerIndex = 0;
     let usedKeys = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
     let isProActive = localStorage.getItem(PRO_STORAGE_KEY) === "true";
@@ -429,8 +429,20 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...usedKeys]));
     }
 
+    // Rekam jumlah salin per kode & total salin ke Google Sheets
+    function recordCopyCount(code) {
+      fetch(GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "record_copy",
+          code: code
+        })
+      }).catch(err => console.error("Record copy error:", err));
+    }
+
     // ========================================================
-    // 1. PENCATAT PENGUNJUNG KE SUPABASE
+    // 1. PENCATAT PENGUNJUNG KE GOOGLE SHEETS & SUPABASE
     // ========================================================
     async function trackVisit() {
       try {
@@ -440,13 +452,11 @@
           localStorage.setItem("nusuk_visitor_uuid", visitorId);
         }
 
-        // Penanda khusus agar pengunjung lama tetap terhitung 1x di Sheet Counter
         const isNewForSheet = !localStorage.getItem("nusuk_sheet_counted_v1");
         if (isNewForSheet) {
           localStorage.setItem("nusuk_sheet_counted_v1", "1");
         }
 
-        // 1. Kirim ke Google Sheets (Sheet "Counter")
         fetch(GAS_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -456,12 +466,12 @@
           })
         }).catch(err => console.error("Sheet counter error:", err));
 
-        // 2. Tetap catat ke Supabase
         await db.from("site_analytics").insert([{ visitor_id: visitorId }]);
       } catch (e) {
         console.error("Analytics error:", e);
       }
     }
+
     // ========================================================
     // 2. LOGIKA MODE PRO & VERIFIKASI PIN SUPABASE
     // ========================================================
@@ -491,12 +501,13 @@
         return;
       }
 
-      if (!currentCode) return;
+      if (!currentItem) return;
 
-      const targetCode = currentCode;
+      const targetCode = currentItem.kode;
       const nusukUrl = `https://services.nusuk.sa/app?p=27&id=${encodeURIComponent(targetCode)}`;
       window.open(nusukUrl, "_blank", "noopener,noreferrer");
 
+      recordCopyCount(targetCode);
       usedKeys.add(targetCode);
       pointerIndex++;
       saveUsedKeys();
@@ -537,7 +548,6 @@
         return;
       }
 
-      // Akses Owner Master PIN
       if (pin === OWNER_MASTER_PIN) {
         isProActive = true;
         localStorage.setItem(PRO_STORAGE_KEY, "true");
@@ -637,12 +647,12 @@
     // ========================================================
     // 4. LOGIKA DATA KODE NUSUK
     // ========================================================
-    function findNextAvailableCode() {
+    function findNextAvailableItem() {
       for (let i = pointerIndex; i < daftarKode.length; i++) {
-        const code = daftarKode[i];
-        if (!usedKeys.has(code)) {
+        const item = daftarKode[i];
+        if (!usedKeys.has(item.kode)) {
           pointerIndex = i;
-          return code;
+          return item;
         }
       }
       return null;
@@ -652,7 +662,7 @@
       const total = daftarKode.length;
       let used = 0;
       for (let i = 0; i < total; i++) {
-        if (usedKeys.has(daftarKode[i])) used++;
+        if (usedKeys.has(daftarKode[i].kode)) used++;
       }
       const available = total - used;
 
@@ -664,9 +674,9 @@
     }
 
     function renderCurrentCode() {
-      currentCode = findNextAvailableCode();
+      currentItem = findNextAvailableItem();
 
-      if (!currentCode) {
+      if (!currentItem) {
         activeCodeContainer.classList.add("hidden");
         emptyState.classList.remove("hidden");
         return;
@@ -677,7 +687,7 @@
 
       currentCodeDisplay.classList.remove("animate-pop");
       void currentCodeDisplay.offsetWidth;
-      currentCodeDisplay.textContent = currentCode;
+      currentCodeDisplay.textContent = currentItem.kode;
       currentCodeDisplay.classList.add("animate-pop");
     }
 
@@ -691,7 +701,6 @@
     }
 
     async function loadData() {
-      // 1. Tampilkan instan dari cache HP jika sudah pernah membuka halaman ini
       let hasCache = false;
       try {
         const cached = JSON.parse(localStorage.getItem(CACHE_CODES_KEY) || "null");
@@ -715,30 +724,30 @@
         errorState.classList.add("hidden");
       }
 
-      // 2. Ambil data terbaru di latar belakang tanpa mengganggu layar
       try {
         const res = await fetch(GAS_URL);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
-        const freshCodes = Array.isArray(data)
-          ? data.map(item => (typeof item === "string" ? item : item.kode)).filter(Boolean)
+        const freshItems = Array.isArray(data)
+          ? data.map(item => {
+              if (typeof item === "string") return { kode: item, salin: 0 };
+              return { kode: item.kode, salin: Number(item.salin) || 0 };
+            }).filter(i => i.kode)
           : [];
 
-        if (freshCodes.length > 0) {
-          daftarKode = freshCodes;
+        if (freshItems.length > 0) {
+          daftarKode = freshItems;
           try {
-            localStorage.setItem(CACHE_CODES_KEY, JSON.stringify(freshCodes));
-          } catch (e) {
-            // Abaikan jika memori browser penuh
-          }
+            localStorage.setItem(CACHE_CODES_KEY, JSON.stringify(freshItems));
+          } catch (e) {}
 
           if (!hasCache) {
             pointerIndex = 0;
             loadingState.classList.add("hidden");
             mainKeyCard.classList.remove("hidden");
             renderCurrentCode();
-          } else if (!currentCode) {
+          } else if (!currentItem) {
             renderCurrentCode();
           }
           updateStats();
@@ -754,10 +763,11 @@
     }
 
     function copyCurrentAndNext() {
-      if (!currentCode) return;
+      if (!currentItem) return;
 
-      const copiedCode = currentCode;
+      const copiedCode = currentItem.kode;
       navigator.clipboard.writeText(copiedCode).then(() => {
+        recordCopyCount(copiedCode);
         usedKeys.add(copiedCode);
         pointerIndex++;
         saveUsedKeys();
@@ -822,7 +832,7 @@
         return;
       }
 
-      const existingSet = new Set([MAIN_CODE, ...daftarKode]);
+      const existingSet = new Set([MAIN_CODE, ...daftarKode.map(i => i.kode)]);
       const uniqueNewCodes = [];
       let localDuplicateCount = 0;
 
@@ -865,10 +875,12 @@
         const totalDuplicate = localDuplicateCount + (result.duplicateCount || 0);
 
         if (Array.isArray(result.added) && result.added.length > 0) {
-          daftarKode.push(...result.added);
+          result.added.forEach(kode => {
+            daftarKode.push({ kode: kode, salin: 0 });
+          });
           try { localStorage.setItem(CACHE_CODES_KEY, JSON.stringify(daftarKode)); } catch (e) {}
           updateStats();
-          if (!currentCode) renderCurrentCode();
+          if (!currentItem) renderCurrentCode();
         }
 
         showShareResult(`
@@ -925,7 +937,6 @@
       if (e.target === adminModal) closeAdminModal();
     });
 
-    // Inisialisasi
     trackVisit();
     updateProButtonUI();
     loadData();
